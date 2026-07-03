@@ -14,11 +14,18 @@ export const experience: ExperienceEntry[] = [
             'Founded KiooTech, a technology company built on the principle that every business challenge carries a digital solution. As CTO, I oversee all technical direction: software engineering, systems architecture, product development, and quality assurance. Leading the team in delivering website development, systems development, and AI-powered products for clients across the region under the tagline "Reflecting Challenges. Engineering Solutions."',
     },
     {
-        title: 'Website Developer',
+        title: 'Head of Product Development',
+        company: 'LogAI',
+        period: 'Jan 2026 — Present',
+        description:
+            'Lead the strategy, design, and engineering of LogAI\'s AI-powered EdTech product suite including the Learning Platform and VisuaLearn. Own the full product lifecycle from ideation and rapid prototyping through to deployment and continuous iteration. Drive the integration of machine learning and AI technologies into scalable, user-centered educational tools. Collaborate with the Learning & Innovation unit to align technical solutions with curriculum objectives, conduct usability testing, and translate user feedback into measurable product improvements. Provide technical leadership to engineering teams, define product roadmaps, and champion modern software architecture, performance optimization, and cross-platform compatibility across all LogAI products.',
+    },
+    {
+        title: 'Frontend Engineer',
         company: 'SmartNology LTD',
         period: 'May 2024 — Present',
         description:
-            'My roles and tasks are diverse, spanning both technical and creative domains. I implement UI/UX designs into functional, responsive websites compatible across devices and browsers, and develop interactive features using frameworks like React, Angular, or Vue.js. On the back end, I manage server-side logic, databases, and APIs that connect the front end and back end, integrating third-party APIs as needed. As a full-stack developer, I ensure seamless integration between front-end interfaces and back-end services while optimizing for performance. Content management involves integrating and customizing CMS platforms like WordPress, Joomla, or Drupal, along with custom plugins and themes, plus regular updates, bug fixes, and security patches. I implement SEO best practices and analytics tools like Google Analytics, prioritize security against threats and compliance with regulations like GDPR, and collaborate with designers, content creators, and developers through Agile/Scrum processes using tools like Jira or Trello. I also communicate directly with clients to gather requirements, provide technical guidance, and offer training and support.',
+            'Build responsive, high-performance websites, web applications, and enterprise systems using React, Next.js, TypeScript, and modern CSS frameworks. Transform UI/UX designs into production-ready, accessible interfaces and develop reusable component libraries that maintain clean, scalable frontend architecture. Integrate frontend applications with REST APIs, GraphQL endpoints, and AI-powered services collaborating closely with backend engineers to deliver seamless full-stack solutions. Optimize for Core Web Vitals, SEO, accessibility, and cross-browser compatibility. Implement secure authentication flows, interactive dashboards, and data visualization features. Work within Agile/Scrum cycles, lead code reviews, and partner with designers, product managers, and engineering teams to ship high-quality digital products.',
     },
     {
         title: 'Freelance — Frontend Developer',
