@@ -16,6 +16,8 @@ class ContactMessage extends Mailable
         public string $name,
         public string $email,
         public string $body,
+        public ?string $ipAddress = null,
+        public ?string $userAgent = null,
     ) {}
 
     public function envelope(): Envelope

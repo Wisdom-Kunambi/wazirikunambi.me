@@ -14,9 +14,22 @@ export interface Project {
     secondaryUrl?: { label: string; href: string };
     /** Live link is intentionally withheld until public campaign launch. */
     comingSoon?: boolean;
+    /** Shows a "Coming soon" badge, but the link is already live and clickable. */
+    launchingSoon?: boolean;
 }
 
 export const projects: Project[] = [
+    {
+        slug: 'elev8afriq',
+        title: 'Elev8Afriq',
+        description:
+            'Corporate website for Elev8Afriq, a purpose-driven African creative and marketing agency, presenting their brand strategy, creative direction, and commercial intelligence services across the continent.',
+        tags: ['Laravel', 'Inertia.js', 'React', 'Tailwind CSS'],
+        image: img('elev8afriq.svg'),
+        url: 'https://www.elev8afriq.com/',
+        year: '2026',
+        launchingSoon: true,
+    },
     {
         slug: 'smartdarasa',
         title: 'SmartDarasa Portal',

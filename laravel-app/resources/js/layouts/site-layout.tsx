@@ -6,6 +6,7 @@ import { ShootToggle } from '@/components/site/shoot-toggle';
 import { SiteNav } from '@/components/site/site-nav';
 import { SocialRail } from '@/components/site/social-rail';
 import { LenisProvider, useLenis } from '@/hooks/use-lenis';
+import { useScrollDepthTracking } from '@/hooks/use-scroll-depth-tracking';
 
 interface SiteLayoutProps {
     title: string;
@@ -66,6 +67,7 @@ function AnchorScroll() {
 
 export default function SiteLayout({ title, description, children }: SiteLayoutProps) {
     const [menuOpen, setMenuOpen] = useState(false);
+    useScrollDepthTracking();
 
     return (
         <LenisProvider>

@@ -2,6 +2,7 @@ import { Mail } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { FaGithub, FaLinkedin, FaTwitter } from 'react-icons/fa';
 import { socialLinks } from '@/data/site';
+import { trackEvent } from '@/lib/analytics';
 
 export function SocialRail() {
     const ref = useRef<HTMLDivElement>(null);
@@ -25,16 +26,20 @@ export function SocialRail() {
 
     return (
         <div ref={ref} id="social-rail" className="fixed right-6 top-1/2 z-30 hidden -translate-y-1/2 flex-col gap-4 xl:flex">
-            <a href={socialLinks.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className={linkClass}>
+            <a href={socialLinks.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className={linkClass}
+                onClick={() => trackEvent('social_link_click', { platform: 'github' })}>
                 <FaGithub className="text-xl" />
             </a>
-            <a href={socialLinks.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className={linkClass}>
+            <a href={socialLinks.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className={linkClass}
+                onClick={() => trackEvent('social_link_click', { platform: 'linkedin' })}>
                 <FaLinkedin className="text-xl" />
             </a>
-            <a href={socialLinks.twitter} target="_blank" rel="noopener noreferrer" aria-label="X / Twitter" className={linkClass}>
+            <a href={socialLinks.twitter} target="_blank" rel="noopener noreferrer" aria-label="X / Twitter" className={linkClass}
+                onClick={() => trackEvent('social_link_click', { platform: 'twitter' })}>
                 <FaTwitter className="text-xl" />
             </a>
-            <a href={`mailto:${socialLinks.email}`} aria-label="Email" className={linkClass}>
+            <a href={`mailto:${socialLinks.email}`} aria-label="Email" className={linkClass}
+                onClick={() => trackEvent('social_link_click', { platform: 'email' })}>
                 <Mail className="h-5 w-5" />
             </a>
         </div>

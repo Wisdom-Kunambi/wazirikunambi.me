@@ -45,10 +45,24 @@
       <div class="message-box"><p>{{ $body }}</p></div>
     </div>
     <div class="divider"></div>
-    <div class="field" style="margin-bottom:0">
+    <div class="field" style="{{ $ipAddress || $userAgent ? '' : 'margin-bottom:0' }}">
       <p class="field-label">Received</p>
       <p class="field-value">{{ now('Africa/Dar_es_Salaam')->format('D, d M Y · H:i') }} EAT</p>
     </div>
+    @if ($ipAddress)
+      <div class="divider"></div>
+      <div class="field" style="{{ $userAgent ? '' : 'margin-bottom:0' }}">
+        <p class="field-label">IP address</p>
+        <p class="field-value">{{ $ipAddress }}</p>
+      </div>
+    @endif
+    @if ($userAgent)
+      <div class="divider"></div>
+      <div class="field" style="margin-bottom:0">
+        <p class="field-label">Browser</p>
+        <p class="field-value" style="font-size:12px;color:#8888aa">{{ $userAgent }}</p>
+      </div>
+    @endif
   </div>
   <div class="footer">
     <p><span class="dot"></span>wazirikunambi.me portfolio contact form</p>

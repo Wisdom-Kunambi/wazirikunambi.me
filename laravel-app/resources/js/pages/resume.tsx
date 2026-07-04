@@ -9,6 +9,7 @@ import { SplitHeading } from '@/components/site/split-heading';
 import { TechIcon } from '@/components/site/tech-icon';
 import { awards, education, experience, languages, resumeContact, resumeIntro, skillGroups } from '@/data/resume';
 import SiteLayout from '@/layouts/site-layout';
+import { trackEvent } from '@/lib/analytics';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -92,6 +93,7 @@ export default function Resume() {
                         href={resumeContact.website.href}
                         target="_blank"
                         rel="noopener noreferrer"
+                        onClick={() => trackEvent('external_link_click', { label: 'resume_website' })}
                         className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-foreground/60 transition-colors hover:text-foreground sm:text-xs"
                     >
                         <Globe className="h-3.5 w-3.5" />

@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { memo, useCallback, useEffect, useMemo, useRef, useState, type RefObject } from 'react';
 import { featuredProjects, type Project } from '@/data/projects';
+import { trackEvent } from '@/lib/analytics';
 
 if (typeof window !== 'undefined') {
     gsap.registerPlugin(ScrollTrigger);
@@ -80,6 +81,7 @@ const DesktopGallery = memo(function DesktopGallery({ viewportRef, trackRef, pro
                                 href={p.url}
                                 target="_blank"
                                 rel="noopener noreferrer"
+                                onClick={() => trackEvent('project_link_click', { project: p.title, url: p.url })}
                                 className="group/card block h-full w-full"
                                 tabIndex={-1}
                             >
@@ -284,6 +286,7 @@ export function ProjectsScrollSection() {
                                     href={project.url}
                                     target="_blank"
                                     rel="noopener noreferrer"
+                                    onClick={() => trackEvent('project_link_click', { project: project.title, url: project.url })}
                                     className="group block outline-none ring-foreground/30 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                                 >
                                     <div className="relative aspect-[16/10] w-full overflow-hidden rounded-sm border border-border bg-muted">

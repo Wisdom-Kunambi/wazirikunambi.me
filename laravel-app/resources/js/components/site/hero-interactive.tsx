@@ -2,6 +2,7 @@ import { Link } from '@inertiajs/react';
 import { ArrowDownRight } from 'lucide-react';
 import { m, type Variants } from 'motion/react';
 import * as React from 'react';
+import { trackEvent } from '@/lib/analytics';
 
 export const HERO_MOTION_ORIGIN: React.CSSProperties = { transformOrigin: 'center' };
 
@@ -152,6 +153,7 @@ export function HeroExploreLink({ className }: { className?: string }) {
         <div className={className} data-shoot-ui="1">
             <a
                 href="#projects"
+                onClick={() => trackEvent('cta_click', { label: 'selected_work' })}
                 className="group inline-flex items-center gap-2 rounded-full border border-border bg-transparent px-3 py-2 text-[10px] font-mono uppercase tracking-[0.24em] text-foreground/70 transition-[border-color,background-color,color,transform] duration-200 hover:border-foreground/40 hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2"
             >
                 <span>Selected work</span>

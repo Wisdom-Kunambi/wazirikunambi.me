@@ -7,6 +7,7 @@ import { TiltCard } from '@/components/site/tilt-card';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { type Project, projects } from '@/data/projects';
 import SiteLayout from '@/layouts/site-layout';
+import { trackEvent } from '@/lib/analytics';
 
 const COMING_SOON_MESSAGE = "Not public yet — launching with an upcoming campaign.";
 
@@ -58,7 +59,7 @@ export default function Projects() {
                                         Featured
                                     </span>
                                 )}
-                                {project.comingSoon && (
+                                {(project.comingSoon || project.launchingSoon) && (
                                     <span className="inline-flex items-center gap-1.5 rounded-sm border border-border bg-muted/80 px-2 py-0.5 font-mono text-[9px] uppercase tracking-widest text-foreground/50 sm:text-[10px]">
                                         <span className="relative flex h-1.5 w-1.5 shrink-0">
                                             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-amber-500/40" />
@@ -105,6 +106,7 @@ export default function Projects() {
                                         href={project.url}
                                         target="_blank"
                                         rel="noopener noreferrer"
+                                        onClick={() => trackEvent('project_link_click', { project: project.title, url: project.url })}
                                         className="btn-shine inline-flex items-center gap-2 rounded-full border border-border px-4 py-2.5 text-[10px] font-mono uppercase tracking-[0.24em] text-foreground/70 hover:border-foreground/40 hover:bg-muted hover:text-foreground"
                                     >
                                         <span>Visit site</span>
@@ -116,6 +118,7 @@ export default function Projects() {
                                         href={project.secondaryUrl.href}
                                         target="_blank"
                                         rel="noopener noreferrer"
+                                        onClick={() => trackEvent('project_link_click', { project: project.title, url: project.secondaryUrl!.href })}
                                         className="btn-shine inline-flex items-center gap-2 rounded-full border border-border px-4 py-2.5 text-[10px] font-mono uppercase tracking-[0.24em] text-foreground/70 hover:border-foreground/40 hover:bg-muted hover:text-foreground"
                                     >
                                         <span>{project.secondaryUrl.label}</span>

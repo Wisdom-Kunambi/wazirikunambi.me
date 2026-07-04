@@ -1,11 +1,11 @@
-import { Link, useForm, usePage } from '@inertiajs/react';
+import { Link } from '@inertiajs/react';
 import { ArrowUpRight, Check, Copy, Mail } from 'lucide-react';
 import { LazyMotion, domAnimation } from 'motion/react';
 import { useState } from 'react';
 import { FaGithub, FaLinkedin, FaTwitter } from 'react-icons/fa';
 import { Achievements } from '@/components/site/achievements';
+import { ContactForm } from '@/components/site/contact-form';
 import { Highlights } from '@/components/site/highlights';
-import { MagneticButton } from '@/components/site/magnetic';
 import { Marquee } from '@/components/site/marquee';
 import { Reveal } from '@/components/site/reveal';
 import { SiteFooter } from '@/components/site/site-footer';
@@ -25,28 +25,19 @@ import {
 } from '@/components/site/hero-interactive';
 import { ProjectsScrollSection } from '@/components/site/projects-scroll-section';
 import { aboutParagraphs, socialLinks, techGroups } from '@/data/site';
+import { trackEvent } from '@/lib/analytics';
 import { SITE_BASE } from '@/lib/utils';
 import SiteLayout from '@/layouts/site-layout';
-import type { SharedData } from '@/types';
 
 export default function Home() {
-    const { flash } = usePage<SharedData>().props;
-    const form = useForm({ name: '', email: '', message: '', company: '' });
     const [emailCopied, setEmailCopied] = useState(false);
 
     const copyEmail = (e: React.MouseEvent) => {
         e.preventDefault();
         navigator.clipboard.writeText(socialLinks.email);
         setEmailCopied(true);
+        trackEvent('copy_email_click');
         setTimeout(() => setEmailCopied(false), 2000);
-    };
-
-    const submit = (e: React.FormEvent) => {
-        e.preventDefault();
-        form.post('/contact', {
-            preserveScroll: true,
-            onSuccess: () => form.reset('name', 'email', 'message'),
-        });
     };
 
     return (
@@ -385,51 +376,7 @@ export default function Home() {
                     </Reveal>
 
                     <Reveal>
-                        <form onSubmit={submit}>
-                            <div className="space-y-5">
-                                <div>
-                                    <label htmlFor="contact-name" className="block font-mono text-[10px] uppercase tracking-[0.25em] text-foreground/55">Name</label>
-                                    <input id="contact-name" name="name" type="text" required autoComplete="name"
-                                        value={form.data.name} onChange={(e) => form.setData('name', e.target.value)}
-                                        placeholder="Your name"
-                                        className="mt-2 w-full border-b border-border bg-transparent py-2.5 text-sm text-foreground placeholder:text-foreground/35 focus:border-foreground/50 focus:outline-none" />
-                                    {form.errors.name && <p className="mt-1 text-xs text-red-500">{form.errors.name}</p>}
-                                </div>
-                                <div>
-                                    <label htmlFor="contact-email" className="block font-mono text-[10px] uppercase tracking-[0.25em] text-foreground/55">Email</label>
-                                    <input id="contact-email" name="email" type="email" required autoComplete="email"
-                                        value={form.data.email} onChange={(e) => form.setData('email', e.target.value)}
-                                        placeholder="you@example.com"
-                                        className="mt-2 w-full border-b border-border bg-transparent py-2.5 text-sm text-foreground placeholder:text-foreground/35 focus:border-foreground/50 focus:outline-none" />
-                                    {form.errors.email && <p className="mt-1 text-xs text-red-500">{form.errors.email}</p>}
-                                </div>
-                                <div>
-                                    <label htmlFor="contact-message" className="block font-mono text-[10px] uppercase tracking-[0.25em] text-foreground/55">Message</label>
-                                    <textarea id="contact-message" name="message" rows={4} required
-                                        value={form.data.message} onChange={(e) => form.setData('message', e.target.value)}
-                                        placeholder="Tell me about your project..."
-                                        className="mt-2 w-full resize-none border-b border-border bg-transparent py-2.5 text-sm text-foreground placeholder:text-foreground/35 focus:border-foreground/50 focus:outline-none" />
-                                    {form.errors.message && <p className="mt-1 text-xs text-red-500">{form.errors.message}</p>}
-                                </div>
-                                <div className="hidden" aria-hidden="true">
-                                    <label htmlFor="contact-company">Company</label>
-                                    <input id="contact-company" name="company" type="text" tabIndex={-1} autoComplete="off"
-                                        value={form.data.company} onChange={(e) => form.setData('company', e.target.value)} />
-                                </div>
-                            </div>
-
-                            <div className="mt-7 flex flex-wrap items-center gap-4">
-                                <MagneticButton type="submit" disabled={form.processing}
-                                    className="btn-shine group inline-flex items-center gap-2 rounded-full border border-border px-5 py-2.5 text-[10px] font-mono uppercase tracking-[0.24em] text-foreground/70 hover:border-foreground/40 hover:bg-muted hover:text-foreground disabled:cursor-not-allowed disabled:opacity-50">
-                                    <span>{form.processing ? 'Sending...' : 'Send message'}</span>
-                                    <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                                </MagneticButton>
-                                <p className={`font-mono text-[10px] uppercase tracking-[0.2em] ${flash?.status === 'mail_failed' ? 'text-red-500' : 'text-foreground/70'}`} role="status" aria-live="polite">
-                                    {flash?.status === 'sent' && "Message sent — thanks! I'll reply soon."}
-                                    {flash?.status === 'mail_failed' && "Saved, but email delivery failed — please email me directly."}
-                                </p>
-                            </div>
-                        </form>
+                        <ContactForm />
                     </Reveal>
                 </div>
             </section>

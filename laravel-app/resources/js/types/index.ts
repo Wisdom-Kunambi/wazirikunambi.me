@@ -26,6 +26,7 @@ export interface SharedData {
     quote: { message: string; author: string };
     auth: Auth;
     flash: { status?: string | null };
+    recaptchaSiteKey: string | null;
     [key: string]: unknown;
 }
 
