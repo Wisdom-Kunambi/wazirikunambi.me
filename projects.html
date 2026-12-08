@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <meta name="description" content="Selected projects by Waziri Kunambi — Full-Stack Software Developer." />
+  <meta name="author" content="Waziri Kunambi" />
+  <title>Projects | Waziri Kunambi</title>
+
+  <!-- Favicon -->
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/img/favicon_io/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon_io/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon_io/favicon-16x16.png" />
+  <link rel="icon" type="image/x-icon" href="assets/img/favicon_io/favicon.ico" />
+  <link rel="manifest" href="assets/img/favicon_io/site.webmanifest" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet" />
+
+  <!-- Tailwind (Play CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            background: "var(--background)",
+            foreground: "var(--foreground)",
+            muted: "var(--muted)",
+            border: "var(--border)",
+          },
+          fontFamily: {
+            display: ['"Space Grotesk"', "sans-serif"],
+            mono: ['"JetBrains Mono"', "monospace"],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Theme init (avoid flash of incorrect theme) -->
+  <script>
+    (function () {
+      var stored = localStorage.getItem("theme");
+      var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      if (stored === "dark" || (!stored && prefersDark)) {
+        document.documentElement.classList.add("dark");
+      }
+    })();
+  </script>
+
+  <!-- Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+
+  <!-- Smooth scroll -->
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+
+  <!-- Scroll-driven animation -->
+  <script src="https://unpkg.com/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://unpkg.com/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+
+  <link href="css/main.css" rel="stylesheet" />
+</head>
+
+<body class="bg-background text-foreground antialiased">
+  <div class="grain"></div>
+
+  <!-- Scroll progress -->
+  <div id="scroll-progress" class="fixed inset-x-0 top-0 z-50 h-0.5 origin-left scale-x-0 bg-gradient-to-r from-foreground/40 to-foreground"></div>
+
+  <!-- Nav -->
+  <nav class="fixed top-0 z-40 flex w-full items-center justify-between gap-2 px-4 py-3 sm:px-8 md:px-12 lg:px-20 border-b border-border bg-background/70 backdrop-blur-md">
+    <a href="index.html" class="font-mono text-xs font-semibold uppercase tracking-[0.3em] text-foreground/80">
+      Waziri Kunambi
+    </a>
+    <div class="hidden md:flex items-center gap-8">
+      <a data-nav-link href="index.html" class="text-xs font-mono uppercase tracking-[0.2em] text-foreground/55 transition-colors hover:text-foreground">Home</a>
+      <a data-nav-link href="projects.html" class="text-xs font-mono uppercase tracking-[0.2em] text-foreground transition-colors hover:text-foreground">Projects</a>
+      <a data-nav-link href="resume.html" class="text-xs font-mono uppercase tracking-[0.2em] text-foreground/55 transition-colors hover:text-foreground">Resume</a>
+      <a href="index.html#contact" class="text-xs font-mono uppercase tracking-[0.2em] text-foreground/55 transition-colors hover:text-foreground">Contact</a>
+    </div>
+    <div class="flex items-center gap-2">
+      <a href="https://github.com/Wisdom-Kunambi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"
+        class="hidden sm:inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border text-foreground/80 transition-colors hover:border-foreground/30 hover:bg-muted">
+        <i class="fab fa-github text-base"></i>
+      </a>
+      <button type="button" id="theme-toggle" aria-label="Toggle theme"
+        class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border text-foreground/80 transition-colors hover:border-foreground/30 hover:bg-muted">
+        <i data-lucide="moon" class="icon-light h-4 w-4"></i>
+        <i data-lucide="sun" class="icon-dark h-4 w-4"></i>
+      </button>
+      <button type="button" id="menu-toggle" aria-label="Open menu"
+        class="md:hidden inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border text-foreground/80 transition-colors hover:border-foreground/30 hover:bg-muted">
+        <i data-lucide="menu" class="h-4 w-4"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile menu overlay -->
+  <div id="mobile-menu" class="hidden fixed inset-0 z-50 flex-col items-center justify-center gap-6 bg-background/95 backdrop-blur-md md:hidden">
+    <button type="button" id="menu-close" aria-label="Close menu"
+      class="absolute top-5 right-5 inline-flex h-10 w-10 items-center justify-center text-foreground/70 transition-colors hover:text-foreground">
+      <i data-lucide="x" class="h-6 w-6"></i>
+    </button>
+    <a href="index.html" class="menu-link text-4xl font-black uppercase tracking-wider text-foreground/40 transition-colors hover:text-foreground sm:text-5xl">Home</a>
+    <a href="projects.html" class="menu-link text-4xl font-black uppercase tracking-wider text-foreground sm:text-5xl">Projects</a>
+    <a href="resume.html" class="menu-link text-4xl font-black uppercase tracking-wider text-foreground/40 transition-colors hover:text-foreground sm:text-5xl">Resume</a>
+    <a href="index.html#contact" class="menu-link text-4xl font-black uppercase tracking-wider text-foreground/40 transition-colors hover:text-foreground sm:text-5xl">Contact</a>
+    <div class="menu-link my-4 h-px w-16 bg-border"></div>
+    <a href="mailto:kunambiwaziri1@gmail.com" class="menu-link font-mono text-lg uppercase tracking-[0.3em] text-foreground/55 transition-colors hover:text-foreground">Let's work</a>
+  </div>
+
+  <!-- Social rail -->
+  <div id="social-rail" class="fixed right-6 top-1/2 z-30 hidden -translate-y-1/2 flex-col gap-4 xl:flex">
+    <a href="https://github.com/Wisdom-Kunambi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"
+      class="flex h-11 w-11 items-center justify-center rounded-full border border-border text-foreground/55 transition-all hover:border-foreground/40 hover:bg-muted hover:text-foreground">
+      <i class="fab fa-github text-xl"></i>
+    </a>
+    <a href="https://linkedin.com/in/waziri-kunambi" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"
+      class="flex h-11 w-11 items-center justify-center rounded-full border border-border text-foreground/55 transition-all hover:border-foreground/40 hover:bg-muted hover:text-foreground">
+      <i class="fab fa-linkedin text-xl"></i>
+    </a>
+    <a href="https://twitter.com/KunambiWaziri" target="_blank" rel="noopener noreferrer" aria-label="X / Twitter"
+      class="flex h-11 w-11 items-center justify-center rounded-full border border-border text-foreground/55 transition-all hover:border-foreground/40 hover:bg-muted hover:text-foreground">
+      <i class="fab fa-twitter text-xl"></i>
+    </a>
+    <a href="mailto:kunambiwaziri1@gmail.com" aria-label="Email"
+      class="flex h-11 w-11 items-center justify-center rounded-full border border-border text-foreground/55 transition-all hover:border-foreground/40 hover:bg-muted hover:text-foreground">
+      <i data-lucide="mail" class="h-5 w-5"></i>
+    </a>
+  </div>
+
+  <main class="relative z-10 w-full overflow-x-hidden px-4 pt-28 pb-20 sm:px-6 sm:pt-32 md:px-10 lg:px-14 xl:px-20">
+
+    <div class="reveal mb-12 sm:mb-16">
+      <span class="font-mono text-[10px] uppercase tracking-[0.3em] text-foreground/55 sm:text-xs">Selected Work</span>
+      <h1 data-split class="mt-4 font-display text-[clamp(2.4rem,9vw,5.5rem)] font-black uppercase leading-[0.92] tracking-tight">Projects</h1>
+      <p class="mt-4 max-w-xl text-sm leading-relaxed text-foreground/60 sm:text-base">
+        A selection of platforms and applications I've helped design, build, and ship &mdash;
+        spanning front-end interfaces, full-stack web apps, and personal builds.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 gap-12 md:grid-cols-2 md:gap-10 lg:gap-14">
+
+      <!-- SmartDarasa Portal -->
+      <article id="smartdarasa" class="reveal scroll-mt-28">
+        <div class="corner-accents group relative aspect-[4/3] overflow-hidden border border-border bg-muted/40">
+          <img src="assets/img/projects/smartdarasa.svg" alt="SmartDarasa Portal project cover"
+            class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+          <span class="corner-tl absolute"></span>
+          <span class="corner-tr absolute"></span>
+          <span class="corner-bl absolute"></span>
+          <span class="corner-br absolute"></span>
+        </div>
+        <h2 class="mt-5 text-xl font-bold uppercase tracking-tight sm:text-2xl">SmartDarasa Portal</h2>
+        <p class="mt-2 max-w-md text-sm leading-relaxed text-foreground/60 sm:text-base">
+          An EdTech platform using 2D/3D, AI, AR &amp; VR visualizations to bring science
+          concepts to life &mdash; helping bridge the gap between classroom theory and
+          hands-on STEM learning.
+        </p>
+        <div class="mt-4 flex flex-wrap gap-2">
+          <span class="inline-flex items-center rounded-full border border-border bg-muted/50 px-3 py-1.5 text-[10px] font-mono uppercase tracking-[0.2em] text-foreground/65">React</span>
+          <span class="inline-flex items-center rounded-full border border-border bg-muted/50 px-3 py-1.5 text-[10px] font-mono uppercase tracking-[0.2em] text-foreground/65">JavaScript</span>
+          <span class="inline-flex items-center rounded-full border border-border bg-muted/50 px-3 py-1.5 text-[10px] font-mono uppercase tracking-[0.2em] text-foreground/65">AI Integration</span>
+          <span class="inline-flex items-center rounded-full border border-border bg-muted/50 px-3 py-1.5 text-[10px] font-mono uppercase tracking-[0.2em] text-foreground/65">AR/VR</span>
+        </div>
+        <a href="https://learn.smartdarasa.com/" target="_blank" rel="noopener noreferrer"
+          class="mt-4 inline-flex items-center gap-2 rounded-full border border-border px-4 py-2.5 text-[10px] font-mono uppercase tracking-[0.24em] text-foreground/70 transition-colors hover:border-foreground/40 hover:bg-muted hover:text-foreground">
+          <span>Visit site</span>
+          <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i>
+        </a>
+      </article>
+
+      <!-- Smart Africa Group -->
+      <article id="smart-africa-group" class="reveal scroll-mt-28" style="transition-delay: 0.1s">
+        <div class="corner-accents group relative aspect-[4/3] overflow-hidden border border-border bg-muted/40">
+          <img src="assets/img/projects/smart-africa-group.svg" alt="Smart Africa Group web application cover"
+            class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+          <span class="corner-tl absolute"></span>
+          <span class="corner-tr absolute"></span>
+          <span class="corner-bl absolute"></span>
+          <span class="corner-br absolute"></span>
+        </div>
+        <h2 class="mt-5 text-xl font-bold uppercase tracking-tight sm:text-2xl">Smart Africa Group (SAG)</h2>
+        <p class="mt-2 max-w-md text-sm leading-relaxed text-foreground/60 sm:text-base">
+          Corporate web application for Smart Africa Group, presenting the company's
+          portfolio of brands, services, and group-wide initiatives in a clean, modern
+          interface.
+        </p>
+        <div class="mt-4 flex flex-wrap gap-2">
+          <span class="inline-flex items-center rounded-full border border-border bg-muted/50 px-3 py-1.5 text-[10px] font-mono uppercase tracking-[0.2em] text-foreground/65">React</span>
+          <span class="inline-flex items-center rounded-full border border-border bg-muted/50 px-3 py-1.5 text-[10px] font-mono uppercase tracking-[0.2em] text-foreground/65">Next.js</span>
+          <span class="inline-flex items-center rounded-full border border-border bg-muted/50 px-3 py-1.5 text-[10px] font-mono uppercase tracking-[0.2em] text-foreground/65">Tailwind CSS</span>
+        </div>
+        <a href="https://www.smartafrica.group/" target="_blank" rel="noopener noreferrer"
+          class="mt-4 inline-flex items-center gap-2 rounded-full border border-border px-4 py-2.5 text-[10px] font-mono uppercase tracking-[0.24em] text-foreground/70 transition-colors hover:border-foreground/40 hover:bg-muted hover:text-foreground">
+          <span>Visit site</span>
+          <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i>
+        </a>
+      </article>
+
+      <!-- Hill Group -->
+      <article id="hill-group" class="reveal scroll-mt-28">
+        <div class="corner-accents group relative aspect-[4/3] overflow-hidden border border-border bg-muted/40">
+          <img src="assets/img/projects/hill-group.svg" alt="Hill Group platform cover"
+            class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+          <span class="corner-tl absolute"></span>
+          <span class="corner-tr absolute"></span>
+          <span class="corner-bl absolute"></span>
+          <span class="corner-br absolute"></span>
+        </div>
+        <h2 class="mt-5 text-xl font-bold uppercase tracking-tight sm:text-2xl">Hill Group Platform</h2>
+        <p class="mt-2 max-w-md text-sm leading-relaxed text-foreground/60 sm:text-base">
+          Retail outlet platform for Hill Group, delivering a responsive storefront
+          experience for browsing products and services.
+        </p>
+        <div class="mt-4 flex flex-wrap gap-2">
+          <span class="inline-flex items-center rounded-full border border-border bg-muted/50 px-3 py-1.5 text-[10px] font-mono uppercase tracking-[0.2em] text-foreground/65">React</span>
+          <span class="inline-flex items-center rounded-full border border-border bg-muted/50 px-3 py-1.5 text-[10px] font-mono uppercase tracking-[0.2em] text-foreground/65">JavaScript</span>
+          <span class="inline-flex items-center rounded-full border border-border bg-muted/50 px-3 py-1.5 text-[10px] font-mono uppercase tracking-[0.2em] text-foreground/65">Tailwind CSS</span>
+        </div>
+        <a href="https://outlet.hillgroup.co.tz/" target="_blank" rel="noopener noreferrer"
+          class="mt-4 inline-flex items-center gap-2 rounded-full border border-border px-4 py-2.5 text-[10px] font-mono uppercase tracking-[0.24em] text-foreground/70 transition-colors hover:border-foreground/40 hover:bg-muted hover:text-foreground">
+          <span>Visit site</span>
+          <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i>
+        </a>
+      </article>
+
+      <!-- NineColors -->
+      <article id="ninecolors" class="reveal scroll-mt-28" style="transition-delay: 0.1s">
+        <div class="corner-accents group relative aspect-[4/3] overflow-hidden border border-border bg-muted/40">
+          <img src="assets/img/projects/ninecolors.svg" alt="NineColors platform cover"
+            class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+          <span class="corner-tl absolute"></span>
+          <span class="corner-tr absolute"></span>
+          <span class="corner-bl absolute"></span>
+          <span class="corner-br absolute"></span>
+        </div>
+        <h2 class="mt-5 text-xl font-bold uppercase tracking-tight sm:text-2xl">NineColors Platform</h2>
+        <p class="mt-2 max-w-md text-sm leading-relaxed text-foreground/60 sm:text-base">
+          Creative studio website for NineColors, presenting branding, design, and
+          digital services with a bold visual identity.
+        </p>
+        <div class="mt-4 flex flex-wrap gap-2">
+          <span class="inline-flex items-center rounded-full border border-border bg-muted/50 px-3 py-1.5 text-[10px] font-mono uppercase tracking-[0.2em] text-foreground/65">React</span>
+          <span class="inline-flex items-center rounded-full border border-border bg-muted/50 px-3 py-1.5 text-[10px] font-mono uppercase tracking-[0.2em] text-foreground/65">JavaScript</span>
+          <span class="inline-flex items-center rounded-full border border-border bg-muted/50 px-3 py-1.5 text-[10px] font-mono uppercase tracking-[0.2em] text-foreground/65">UI/UX</span>
+        </div>
+        <a href="https://ninecolors.co.tz/" target="_blank" rel="noopener noreferrer"
+          class="mt-4 inline-flex items-center gap-2 rounded-full border border-border px-4 py-2.5 text-[10px] font-mono uppercase tracking-[0.24em] text-foreground/70 transition-colors hover:border-foreground/40 hover:bg-muted hover:text-foreground">
+          <span>Visit site</span>
+          <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i>
+        </a>
+      </article>
+
+      <!-- Smart Raffle Tool -->
+      <article id="smart-raffle" class="reveal scroll-mt-28">
+        <div class="corner-accents group relative aspect-[4/3] overflow-hidden border border-border bg-muted/40">
+          <img src="assets/img/projects/smart-raffle.svg" alt="Smart Raffle Tool cover"
+            class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+          <span class="corner-tl absolute"></span>
+          <span class="corner-tr absolute"></span>
+          <span class="corner-bl absolute"></span>
+          <span class="corner-br absolute"></span>
+        </div>
+        <h2 class="mt-5 text-xl font-bold uppercase tracking-tight sm:text-2xl">Smart Raffle Tool</h2>
+        <p class="mt-2 max-w-md text-sm leading-relaxed text-foreground/60 sm:text-base">
+          A digital raffle and giveaway management tool that lets organizations run,
+          track, and draw winners for promotional campaigns online.
+        </p>
+        <div class="mt-4 flex flex-wrap gap-2">
+          <span class="inline-flex items-center rounded-full border border-border bg-muted/50 px-3 py-1.5 text-[10px] font-mono uppercase tracking-[0.2em] text-foreground/65">React</span>
+          <span class="inline-flex items-center rounded-full border border-border bg-muted/50 px-3 py-1.5 text-[10px] font-mono uppercase tracking-[0.2em] text-foreground/65">JavaScript</span>
+          <span class="inline-flex items-center rounded-full border border-border bg-muted/50 px-3 py-1.5 text-[10px] font-mono uppercase tracking-[0.2em] text-foreground/65">API Integration</span>
+        </div>
+        <a href="https://smartraffletool.smartnology.co.tz/" target="_blank" rel="noopener noreferrer"
+          class="mt-4 inline-flex items-center gap-2 rounded-full border border-border px-4 py-2.5 text-[10px] font-mono uppercase tracking-[0.24em] text-foreground/70 transition-colors hover:border-foreground/40 hover:bg-muted hover:text-foreground">
+          <span>Visit site</span>
+          <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i>
+        </a>
+      </article>
+
+      <!-- Smart Studio -->
+      <article id="smart-studio" class="reveal scroll-mt-28" style="transition-delay: 0.1s">
+        <div class="corner-accents group relative aspect-[4/3] overflow-hidden border border-border bg-muted/40">
+          <img src="assets/img/projects/smart-studio.svg" alt="Smart Studio cover"
+            class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+          <span class="corner-tl absolute"></span>
+          <span class="corner-tr absolute"></span>
+          <span class="corner-bl absolute"></span>
+          <span class="corner-br absolute"></span>
+        </div>
+        <h2 class="mt-5 text-xl font-bold uppercase tracking-tight sm:text-2xl">Smart Studio</h2>
+        <p class="mt-2 max-w-md text-sm leading-relaxed text-foreground/60 sm:text-base">
+          Creative production studio website highlighting media, design, and content
+          services with an interactive, media-rich layout.
+        </p>
+        <div class="mt-4 flex flex-wrap gap-2">
+          <span class="inline-flex items-center rounded-full border border-border bg-muted/50 px-3 py-1.5 text-[10px] font-mono uppercase tracking-[0.2em] text-foreground/65">React</span>
+          <span class="inline-flex items-center rounded-full border border-border bg-muted/50 px-3 py-1.5 text-[10px] font-mono uppercase tracking-[0.2em] text-foreground/65">JavaScript</span>
+          <span class="inline-flex items-center rounded-full border border-border bg-muted/50 px-3 py-1.5 text-[10px] font-mono uppercase tracking-[0.2em] text-foreground/65">Tailwind CSS</span>
+        </div>
+        <a href="https://smartstudio.co.tz/" target="_blank" rel="noopener noreferrer"
+          class="mt-4 inline-flex items-center gap-2 rounded-full border border-border px-4 py-2.5 text-[10px] font-mono uppercase tracking-[0.24em] text-foreground/70 transition-colors hover:border-foreground/40 hover:bg-muted hover:text-foreground">
+          <span>Visit site</span>
+          <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i>
+        </a>
+      </article>
+
+      <!-- Smart Lab -->
+      <article id="smart-lab" class="reveal scroll-mt-28">
+        <div class="corner-accents group relative aspect-[4/3] overflow-hidden border border-border bg-muted/40">
+          <img src="assets/img/projects/smart-lab.svg" alt="Smart Lab cover"
+            class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+          <span class="corner-tl absolute"></span>
+          <span class="corner-tr absolute"></span>
+          <span class="corner-bl absolute"></span>
+          <span class="corner-br absolute"></span>
+        </div>
+        <h2 class="mt-5 text-xl font-bold uppercase tracking-tight sm:text-2xl">Smart Lab</h2>
+        <p class="mt-2 max-w-md text-sm leading-relaxed text-foreground/60 sm:text-base">
+          Web platform for SmartLab, presenting the company's research, innovation, and
+          technology lab services to clients and partners.
+        </p>
+        <div class="mt-4 flex flex-wrap gap-2">
+          <span class="inline-flex items-center rounded-full border border-border bg-muted/50 px-3 py-1.5 text-[10px] font-mono uppercase tracking-[0.2em] text-foreground/65">React</span>
+          <span class="inline-flex items-center rounded-full border border-border bg-muted/50 px-3 py-1.5 text-[10px] font-mono uppercase tracking-[0.2em] text-foreground/65">JavaScript</span>
+          <span class="inline-flex items-center rounded-full border border-border bg-muted/50 px-3 py-1.5 text-[10px] font-mono uppercase tracking-[0.2em] text-foreground/65">REST APIs</span>
+        </div>
+        <a href="https://www.smartlab.co.tz/" target="_blank" rel="noopener noreferrer"
+          class="mt-4 inline-flex items-center gap-2 rounded-full border border-border px-4 py-2.5 text-[10px] font-mono uppercase tracking-[0.24em] text-foreground/70 transition-colors hover:border-foreground/40 hover:bg-muted hover:text-foreground">
+          <span>Visit site</span>
+          <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i>
+        </a>
+      </article>
+
+      <!-- Smart Nology -->
+      <article id="smartnology" class="reveal scroll-mt-28" style="transition-delay: 0.1s">
+        <div class="corner-accents group relative aspect-[4/3] overflow-hidden border border-border bg-muted/40">
+          <img src="assets/img/projects/smartnology.svg" alt="Smart Nology cover"
+            class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+          <span class="corner-tl absolute"></span>
+          <span class="corner-tr absolute"></span>
+          <span class="corner-bl absolute"></span>
+          <span class="corner-br absolute"></span>
+        </div>
+        <h2 class="mt-5 text-xl font-bold uppercase tracking-tight sm:text-2xl">Smart Nology</h2>
+        <p class="mt-2 max-w-md text-sm leading-relaxed text-foreground/60 sm:text-base">
+          Corporate website for SmartNology, showcasing the company's software products,
+          services, and technology solutions.
+        </p>
+        <div class="mt-4 flex flex-wrap gap-2">
+          <span class="inline-flex items-center rounded-full border border-border bg-muted/50 px-3 py-1.5 text-[10px] font-mono uppercase tracking-[0.2em] text-foreground/65">React</span>
+          <span class="inline-flex items-center rounded-full border border-border bg-muted/50 px-3 py-1.5 text-[10px] font-mono uppercase tracking-[0.2em] text-foreground/65">Next.js</span>
+          <span class="inline-flex items-center rounded-full border border-border bg-muted/50 px-3 py-1.5 text-[10px] font-mono uppercase tracking-[0.2em] text-foreground/65">Tailwind CSS</span>
+        </div>
+        <a href="https://smartnology.co.tz/" target="_blank" rel="noopener noreferrer"
+          class="mt-4 inline-flex items-center gap-2 rounded-full border border-border px-4 py-2.5 text-[10px] font-mono uppercase tracking-[0.24em] text-foreground/70 transition-colors hover:border-foreground/40 hover:bg-muted hover:text-foreground">
+          <span>Visit site</span>
+          <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i>
+        </a>
+      </article>
+
+      <!-- Ally Kashmiry Portfolio -->
+      <article id="ally-kashmiry" class="reveal scroll-mt-28">
+        <div class="corner-accents group relative aspect-[4/3] overflow-hidden border border-border bg-muted/40">
+          <img src="assets/img/projects/ally-kashmiry.svg" alt="Ally Kashmiry portfolio website cover"
+            class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+          <span class="corner-tl absolute"></span>
+          <span class="corner-tr absolute"></span>
+          <span class="corner-bl absolute"></span>
+          <span class="corner-br absolute"></span>
+        </div>
+        <h2 class="mt-5 text-xl font-bold uppercase tracking-tight sm:text-2xl">Ally Kashmiry Portfolio</h2>
+        <p class="mt-2 max-w-md text-sm leading-relaxed text-foreground/60 sm:text-base">
+          A personal portfolio website built for Ally Kashmiry to showcase professional
+          work, services, and contact information.
+        </p>
+        <div class="mt-4 flex flex-wrap gap-2">
+          <span class="inline-flex items-center rounded-full border border-border bg-muted/50 px-3 py-1.5 text-[10px] font-mono uppercase tracking-[0.2em] text-foreground/65">React</span>
+          <span class="inline-flex items-center rounded-full border border-border bg-muted/50 px-3 py-1.5 text-[10px] font-mono uppercase tracking-[0.2em] text-foreground/65">JavaScript</span>
+          <span class="inline-flex items-center rounded-full border border-border bg-muted/50 px-3 py-1.5 text-[10px] font-mono uppercase tracking-[0.2em] text-foreground/65">UI/UX</span>
+        </div>
+        <a href="https://allykashmiry.com/" target="_blank" rel="noopener noreferrer"
+          class="mt-4 inline-flex items-center gap-2 rounded-full border border-border px-4 py-2.5 text-[10px] font-mono uppercase tracking-[0.24em] text-foreground/70 transition-colors hover:border-foreground/40 hover:bg-muted hover:text-foreground">
+          <span>Visit site</span>
+          <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i>
+        </a>
+      </article>
+
+      <!-- East Africa PR Week -->
+      <article id="pr-week" class="reveal scroll-mt-28" style="transition-delay: 0.1s">
+        <div class="corner-accents group relative aspect-[4/3] overflow-hidden border border-border bg-muted/40">
+          <img src="assets/img/projects/pr-week.svg" alt="East Africa PR Week cover"
+            class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+          <span class="corner-tl absolute"></span>
+          <span class="corner-tr absolute"></span>
+          <span class="corner-bl absolute"></span>
+          <span class="corner-br absolute"></span>
+        </div>
+        <h2 class="mt-5 text-xl font-bold uppercase tracking-tight sm:text-2xl">East Africa PR Week</h2>
+        <p class="mt-2 max-w-md text-sm leading-relaxed text-foreground/60 sm:text-base">
+          Event website for East Africa PR Week, providing schedules, speaker profiles,
+          and registration for the regional PR industry conference.
+        </p>
+        <div class="mt-4 flex flex-wrap gap-2">
+          <span class="inline-flex items-center rounded-full border border-border bg-muted/50 px-3 py-1.5 text-[10px] font-mono uppercase tracking-[0.2em] text-foreground/65">React</span>
+          <span class="inline-flex items-center rounded-full border border-border bg-muted/50 px-3 py-1.5 text-[10px] font-mono uppercase tracking-[0.2em] text-foreground/65">JavaScript</span>
+          <span class="inline-flex items-center rounded-full border border-border bg-muted/50 px-3 py-1.5 text-[10px] font-mono uppercase tracking-[0.2em] text-foreground/65">Tailwind CSS</span>
+        </div>
+        <a href="https://prweek.prst.or.tz/" target="_blank" rel="noopener noreferrer"
+          class="mt-4 inline-flex items-center gap-2 rounded-full border border-border px-4 py-2.5 text-[10px] font-mono uppercase tracking-[0.24em] text-foreground/70 transition-colors hover:border-foreground/40 hover:bg-muted hover:text-foreground">
+          <span>Visit site</span>
+          <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i>
+        </a>
+      </article>
+
+      <!-- Tanzania Digital Market Summit -->
+      <article id="tdms" class="reveal scroll-mt-28">
+        <div class="corner-accents group relative aspect-[4/3] overflow-hidden border border-border bg-muted/40">
+          <img src="assets/img/projects/tdms.svg" alt="Tanzania Digital Market Summit cover"
+            class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+          <span class="corner-tl absolute"></span>
+          <span class="corner-tr absolute"></span>
+          <span class="corner-bl absolute"></span>
+          <span class="corner-br absolute"></span>
+        </div>
+        <h2 class="mt-5 text-xl font-bold uppercase tracking-tight sm:text-2xl">Tanzania Digital Market Summit</h2>
+        <p class="mt-2 max-w-md text-sm leading-relaxed text-foreground/60 sm:text-base">
+          Event platform for the Tanzania Digital Market Summit, featuring agenda
+          details, speaker profiles, and attendee registration.
+        </p>
+        <div class="mt-4 flex flex-wrap gap-2">
+          <span class="inline-flex items-center rounded-full border border-border bg-muted/50 px-3 py-1.5 text-[10px] font-mono uppercase tracking-[0.2em] text-foreground/65">React</span>
+          <span class="inline-flex items-center rounded-full border border-border bg-muted/50 px-3 py-1.5 text-[10px] font-mono uppercase tracking-[0.2em] text-foreground/65">JavaScript</span>
+          <span class="inline-flex items-center rounded-full border border-border bg-muted/50 px-3 py-1.5 text-[10px] font-mono uppercase tracking-[0.2em] text-foreground/65">REST APIs</span>
+        </div>
+        <a href="https://www.tdms.co.tz/" target="_blank" rel="noopener noreferrer"
+          class="mt-4 inline-flex items-center gap-2 rounded-full border border-border px-4 py-2.5 text-[10px] font-mono uppercase tracking-[0.24em] text-foreground/70 transition-colors hover:border-foreground/40 hover:bg-muted hover:text-foreground">
+          <span>Visit site</span>
+          <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i>
+        </a>
+      </article>
+
+      <!-- Zaba Company -->
+      <article id="zaba" class="reveal scroll-mt-28" style="transition-delay: 0.1s">
+        <div class="corner-accents group relative aspect-[4/3] overflow-hidden border border-border bg-muted/40">
+          <img src="assets/img/projects/zaba.svg" alt="Zaba Company website cover"
+            class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+          <span class="corner-tl absolute"></span>
+          <span class="corner-tr absolute"></span>
+          <span class="corner-bl absolute"></span>
+          <span class="corner-br absolute"></span>
+        </div>
+        <h2 class="mt-5 text-xl font-bold uppercase tracking-tight sm:text-2xl">Zaba Company</h2>
+        <p class="mt-2 max-w-md text-sm leading-relaxed text-foreground/60 sm:text-base">
+          Corporate website for Zaba Company, presenting the brand's services and
+          offerings with a clean, professional layout.
+        </p>
+        <div class="mt-4 flex flex-wrap gap-2">
+          <span class="inline-flex items-center rounded-full border border-border bg-muted/50 px-3 py-1.5 text-[10px] font-mono uppercase tracking-[0.2em] text-foreground/65">React</span>
+          <span class="inline-flex items-center rounded-full border border-border bg-muted/50 px-3 py-1.5 text-[10px] font-mono uppercase tracking-[0.2em] text-foreground/65">JavaScript</span>
+          <span class="inline-flex items-center rounded-full border border-border bg-muted/50 px-3 py-1.5 text-[10px] font-mono uppercase tracking-[0.2em] text-foreground/65">Tailwind CSS</span>
+        </div>
+        <a href="https://www.zaba.co.tz/" target="_blank" rel="noopener noreferrer"
+          class="mt-4 inline-flex items-center gap-2 rounded-full border border-border px-4 py-2.5 text-[10px] font-mono uppercase tracking-[0.24em] text-foreground/70 transition-colors hover:border-foreground/40 hover:bg-muted hover:text-foreground">
+          <span>Visit site</span>
+          <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i>
+        </a>
+      </article>
+
+      <!-- Property -->
+      <article id="property" class="reveal scroll-mt-28">
+        <div class="corner-accents group relative aspect-[4/3] overflow-hidden border border-border bg-muted/40">
+          <img src="assets/img/projects/property.svg" alt="Property real estate web app cover"
+            class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+          <span class="corner-tl absolute"></span>
+          <span class="corner-tr absolute"></span>
+          <span class="corner-bl absolute"></span>
+          <span class="corner-br absolute"></span>
+        </div>
+        <h2 class="mt-5 text-xl font-bold uppercase tracking-tight sm:text-2xl">Property</h2>
+        <p class="mt-2 max-w-md text-sm leading-relaxed text-foreground/60 sm:text-base">
+          A responsive real estate web application for finding residential and rental
+          properties, built with React.js.
+        </p>
+        <div class="mt-4 flex flex-wrap gap-2">
+          <span class="inline-flex items-center rounded-full border border-border bg-muted/50 px-3 py-1.5 text-[10px] font-mono uppercase tracking-[0.2em] text-foreground/65">React</span>
+          <span class="inline-flex items-center rounded-full border border-border bg-muted/50 px-3 py-1.5 text-[10px] font-mono uppercase tracking-[0.2em] text-foreground/65">JavaScript</span>
+          <span class="inline-flex items-center rounded-full border border-border bg-muted/50 px-3 py-1.5 text-[10px] font-mono uppercase tracking-[0.2em] text-foreground/65">REST APIs</span>
+        </div>
+        <a href="https://property-6wn.pages.dev/" target="_blank" rel="noopener noreferrer"
+          class="mt-4 inline-flex items-center gap-2 rounded-full border border-border px-4 py-2.5 text-[10px] font-mono uppercase tracking-[0.24em] text-foreground/70 transition-colors hover:border-foreground/40 hover:bg-muted hover:text-foreground">
+          <span>Visit site</span>
+          <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i>
+        </a>
+      </article>
+
+      <!-- Personal Portfolio -->
+      <article id="portfolio" class="reveal scroll-mt-28" style="transition-delay: 0.1s">
+        <div class="corner-accents group relative aspect-[4/3] overflow-hidden border border-border bg-muted/40">
+          <img src="assets/img/projects/portfolio.svg" alt="Personal portfolio website cover"
+            class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+          <span class="corner-tl absolute"></span>
+          <span class="corner-tr absolute"></span>
+          <span class="corner-bl absolute"></span>
+          <span class="corner-br absolute"></span>
+        </div>
+        <h2 class="mt-5 text-xl font-bold uppercase tracking-tight sm:text-2xl">wazirikunambi.me</h2>
+        <p class="mt-2 max-w-md text-sm leading-relaxed text-foreground/60 sm:text-base">
+          A modern, monochrome personal portfolio with light/dark theming, scroll-based
+          reveal animations, and a fully responsive layout &mdash; built with Tailwind CSS
+          and vanilla JavaScript.
+        </p>
+        <div class="mt-4 flex flex-wrap gap-2">
+          <span class="inline-flex items-center rounded-full border border-border bg-muted/50 px-3 py-1.5 text-[10px] font-mono uppercase tracking-[0.2em] text-foreground/65">HTML5</span>
+          <span class="inline-flex items-center rounded-full border border-border bg-muted/50 px-3 py-1.5 text-[10px] font-mono uppercase tracking-[0.2em] text-foreground/65">Tailwind CSS</span>
+          <span class="inline-flex items-center rounded-full border border-border bg-muted/50 px-3 py-1.5 text-[10px] font-mono uppercase tracking-[0.2em] text-foreground/65">JavaScript</span>
+        </div>
+        <div class="mt-4 flex flex-wrap gap-3">
+          <a href="https://wisdom-kunambi.github.io/wazirikunambi.me/" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 rounded-full border border-border px-4 py-2.5 text-[10px] font-mono uppercase tracking-[0.24em] text-foreground/70 transition-colors hover:border-foreground/40 hover:bg-muted hover:text-foreground">
+            <span>Visit site</span>
+            <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i>
+          </a>
+          <a href="https://github.com/Wisdom-Kunambi/wazirikunambi.me" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 rounded-full border border-border px-4 py-2.5 text-[10px] font-mono uppercase tracking-[0.24em] text-foreground/70 transition-colors hover:border-foreground/40 hover:bg-muted hover:text-foreground">
+            <span>View source</span>
+            <i class="fab fa-github text-sm"></i>
+          </a>
+        </div>
+      </article>
+    </div>
+
+    <div class="reveal mt-16 border-t border-border pt-8 sm:mt-20">
+      <p class="font-mono text-[10px] uppercase tracking-[0.25em] text-foreground/45 sm:text-xs">
+        Always open to new ideas and collaborations &mdash; let's build something together.
+      </p>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="relative z-10 border-t border-border px-4 py-10 sm:px-6 md:px-10 lg:px-14 xl:px-20">
+    <div class="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+      <span class="font-mono text-[10px] uppercase tracking-[0.25em] text-foreground/45">Dar es Salaam, Tanzania</span>
+      <div class="flex items-center gap-3">
+        <a href="https://github.com/Wisdom-Kunambi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"
+          class="flex h-9 w-9 items-center justify-center rounded-full border border-border text-foreground/55 transition-all hover:border-foreground/40 hover:bg-muted hover:text-foreground">
+          <i class="fab fa-github text-base"></i>
+        </a>
+        <a href="https://linkedin.com/in/waziri-kunambi" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"
+          class="flex h-9 w-9 items-center justify-center rounded-full border border-border text-foreground/55 transition-all hover:border-foreground/40 hover:bg-muted hover:text-foreground">
+          <i class="fab fa-linkedin text-base"></i>
+        </a>
+        <a href="https://twitter.com/KunambiWaziri" target="_blank" rel="noopener noreferrer" aria-label="X / Twitter"
+          class="flex h-9 w-9 items-center justify-center rounded-full border border-border text-foreground/55 transition-all hover:border-foreground/40 hover:bg-muted hover:text-foreground">
+          <i class="fab fa-twitter text-base"></i>
+        </a>
+      </div>
+      <span class="font-mono text-[10px] uppercase tracking-[0.25em] text-foreground/45">&copy; <span data-year></span> Waziri Kunambi</span>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+
+</html>
