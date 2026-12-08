@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <meta name="description" content="Resume of Waziri Kunambi — experience, education, skills, and awards." />
+  <meta name="author" content="Waziri Kunambi" />
+  <title>Resume | Waziri Kunambi</title>
+
+  <!-- Favicon -->
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/img/favicon_io/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon_io/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon_io/favicon-16x16.png" />
+  <link rel="icon" type="image/x-icon" href="assets/img/favicon_io/favicon.ico" />
+  <link rel="manifest" href="assets/img/favicon_io/site.webmanifest" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet" />
+
+  <!-- Tailwind (Play CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            background: "var(--background)",
+            foreground: "var(--foreground)",
+            muted: "var(--muted)",
+            border: "var(--border)",
+          },
+          fontFamily: {
+            display: ['"Space Grotesk"', "sans-serif"],
+            mono: ['"JetBrains Mono"', "monospace"],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Theme init (avoid flash of incorrect theme) -->
+  <script>
+    (function () {
+      var stored = localStorage.getItem("theme");
+      var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      if (stored === "dark" || (!stored && prefersDark)) {
+        document.documentElement.classList.add("dark");
+      }
+    })();
+  </script>
+
+  <!-- Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+
+  <!-- Smooth scroll -->
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+
+  <!-- Scroll-driven animation -->
+  <script src="https://unpkg.com/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://unpkg.com/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+
+  <link href="css/main.css" rel="stylesheet" />
+</head>
+
+<body class="bg-background text-foreground antialiased">
+  <div class="grain"></div>
+
+  <!-- Scroll progress -->
+  <div id="scroll-progress" class="fixed inset-x-0 top-0 z-50 h-0.5 origin-left scale-x-0 bg-gradient-to-r from-foreground/40 to-foreground"></div>
+
+  <!-- Nav -->
+  <nav class="fixed top-0 z-40 flex w-full items-center justify-between gap-2 px-4 py-3 sm:px-8 md:px-12 lg:px-20 border-b border-border bg-background/70 backdrop-blur-md">
+    <a href="index.html" class="font-mono text-xs font-semibold uppercase tracking-[0.3em] text-foreground/80">
+      Waziri Kunambi
+    </a>
+    <div class="hidden md:flex items-center gap-8">
+      <a data-nav-link href="index.html" class="text-xs font-mono uppercase tracking-[0.2em] text-foreground/55 transition-colors hover:text-foreground">Home</a>
+      <a data-nav-link href="projects.html" class="text-xs font-mono uppercase tracking-[0.2em] text-foreground/55 transition-colors hover:text-foreground">Projects</a>
+      <a data-nav-link href="resume.html" class="text-xs font-mono uppercase tracking-[0.2em] text-foreground transition-colors hover:text-foreground">Resume</a>
+      <a href="index.html#contact" class="text-xs font-mono uppercase tracking-[0.2em] text-foreground/55 transition-colors hover:text-foreground">Contact</a>
+    </div>
+    <div class="flex items-center gap-2">
+      <a href="https://github.com/Wisdom-Kunambi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"
+        class="hidden sm:inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border text-foreground/80 transition-colors hover:border-foreground/30 hover:bg-muted">
+        <i class="fab fa-github text-base"></i>
+      </a>
+      <button type="button" id="theme-toggle" aria-label="Toggle theme"
+        class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border text-foreground/80 transition-colors hover:border-foreground/30 hover:bg-muted">
+        <i data-lucide="moon" class="icon-light h-4 w-4"></i>
+        <i data-lucide="sun" class="icon-dark h-4 w-4"></i>
+      </button>
+      <button type="button" id="menu-toggle" aria-label="Open menu"
+        class="md:hidden inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border text-foreground/80 transition-colors hover:border-foreground/30 hover:bg-muted">
+        <i data-lucide="menu" class="h-4 w-4"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile menu overlay -->
+  <div id="mobile-menu" class="hidden fixed inset-0 z-50 flex-col items-center justify-center gap-6 bg-background/95 backdrop-blur-md md:hidden">
+    <button type="button" id="menu-close" aria-label="Close menu"
+      class="absolute top-5 right-5 inline-flex h-10 w-10 items-center justify-center text-foreground/70 transition-colors hover:text-foreground">
+      <i data-lucide="x" class="h-6 w-6"></i>
+    </button>
+    <a href="index.html" class="menu-link text-4xl font-black uppercase tracking-wider text-foreground/40 transition-colors hover:text-foreground sm:text-5xl">Home</a>
+    <a href="projects.html" class="menu-link text-4xl font-black uppercase tracking-wider text-foreground/40 transition-colors hover:text-foreground sm:text-5xl">Projects</a>
+    <a href="resume.html" class="menu-link text-4xl font-black uppercase tracking-wider text-foreground sm:text-5xl">Resume</a>
+    <a href="index.html#contact" class="menu-link text-4xl font-black uppercase tracking-wider text-foreground/40 transition-colors hover:text-foreground sm:text-5xl">Contact</a>
+    <div class="menu-link my-4 h-px w-16 bg-border"></div>
+    <a href="mailto:kunambiwaziri1@gmail.com" class="menu-link font-mono text-lg uppercase tracking-[0.3em] text-foreground/55 transition-colors hover:text-foreground">Let's work</a>
+  </div>
+
+  <!-- Social rail -->
+  <div id="social-rail" class="fixed right-6 top-1/2 z-30 hidden -translate-y-1/2 flex-col gap-4 xl:flex">
+    <a href="https://github.com/Wisdom-Kunambi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"
+      class="flex h-11 w-11 items-center justify-center rounded-full border border-border text-foreground/55 transition-all hover:border-foreground/40 hover:bg-muted hover:text-foreground">
+      <i class="fab fa-github text-xl"></i>
+    </a>
+    <a href="https://linkedin.com/in/waziri-kunambi" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"
+      class="flex h-11 w-11 items-center justify-center rounded-full border border-border text-foreground/55 transition-all hover:border-foreground/40 hover:bg-muted hover:text-foreground">
+      <i class="fab fa-linkedin text-xl"></i>
+    </a>
+    <a href="https://twitter.com/KunambiWaziri" target="_blank" rel="noopener noreferrer" aria-label="X / Twitter"
+      class="flex h-11 w-11 items-center justify-center rounded-full border border-border text-foreground/55 transition-all hover:border-foreground/40 hover:bg-muted hover:text-foreground">
+      <i class="fab fa-twitter text-xl"></i>
+    </a>
+    <a href="mailto:kunambiwaziri1@gmail.com" aria-label="Email"
+      class="flex h-11 w-11 items-center justify-center rounded-full border border-border text-foreground/55 transition-all hover:border-foreground/40 hover:bg-muted hover:text-foreground">
+      <i data-lucide="mail" class="h-5 w-5"></i>
+    </a>
+  </div>
+
+  <main class="relative z-10 w-full overflow-x-hidden px-4 pt-28 pb-20 sm:px-6 sm:pt-32 md:px-10 lg:px-14 xl:px-20">
+
+    <div class="reveal mb-8 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <span class="font-mono text-[10px] uppercase tracking-[0.3em] text-foreground/55 sm:text-xs">Resume</span>
+        <h1 data-split class="mt-4 font-display text-[clamp(2.4rem,9vw,5.5rem)] font-black uppercase leading-[0.92] tracking-tight">Resume</h1>
+        <p class="mt-4 max-w-xl text-sm leading-relaxed text-foreground/60 sm:text-base">
+          Front-End Engineer with over 4 years of experience building scalable web
+          applications and modern user interfaces &mdash; specializing in JavaScript,
+          React, Next.js, and Laravel, with strong experience in AI &amp; API
+          integration, UI/UX implementation, and performance optimization.
+        </p>
+      </div>
+      <a href="https://docs.google.com/document/d/1xVPAN_dGPUuQ_36aWN6mY0OAvEC0HQ0KlTp4DUk-fI0/edit" target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex w-fit items-center gap-2 rounded-full border border-border px-4 py-2.5 text-[10px] font-mono uppercase tracking-[0.24em] text-foreground/70 transition-colors hover:border-foreground/40 hover:bg-muted hover:text-foreground">
+        <i data-lucide="download" class="h-3.5 w-3.5"></i>
+        <span>Download Resume</span>
+      </a>
+    </div>
+
+    <div class="reveal mb-14 flex flex-wrap gap-x-6 gap-y-3 border-y border-border py-4 sm:mb-20" style="transition-delay: 0.05s">
+      <a href="mailto:kunambiwaziri1@gmail.com" class="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-foreground/60 transition-colors hover:text-foreground sm:text-xs">
+        <i data-lucide="mail" class="h-3.5 w-3.5"></i>
+        <span>kunambiwaziri1@gmail.com</span>
+      </a>
+      <a href="tel:+255714085736" class="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-foreground/60 transition-colors hover:text-foreground sm:text-xs">
+        <i data-lucide="phone" class="h-3.5 w-3.5"></i>
+        <span>+255 714 085 736</span>
+      </a>
+      <span class="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-foreground/60 sm:text-xs">
+        <i data-lucide="map-pin" class="h-3.5 w-3.5"></i>
+        <span>Tabata 12103 &mdash; Ilala, Dar es Salaam, Tanzania</span>
+      </span>
+      <a href="https://wisdom-kunambi.github.io/wazirikunambi.me/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-foreground/60 transition-colors hover:text-foreground sm:text-xs">
+        <i data-lucide="globe" class="h-3.5 w-3.5"></i>
+        <span>wisdom-kunambi.github.io/wazirikunambi.me</span>
+      </a>
+    </div>
+
+    <!-- Experience -->
+    <section class="mb-16 sm:mb-24">
+      <div class="reveal mb-8 flex items-center gap-3 sm:mb-12">
+        <span class="font-mono text-[10px] uppercase tracking-[0.3em] text-foreground/55 sm:text-xs">01</span>
+        <h2 data-split class="font-display text-[clamp(1.75rem,5vw,3.5rem)] font-black uppercase leading-[0.95] tracking-tight">Experience</h2>
+        <div class="h-px flex-1 bg-border"></div>
+      </div>
+
+      <div class="space-y-10 sm:space-y-14">
+        <div class="reveal grid grid-cols-1 gap-2 border-l border-border pl-6 sm:grid-cols-12 sm:gap-6">
+          <div class="sm:col-span-9">
+            <h3 class="text-lg font-bold uppercase tracking-tight sm:text-xl">Website Developer</h3>
+            <div class="mt-1 font-mono text-xs uppercase tracking-[0.2em] text-foreground/55">SmartNology LTD</div>
+            <p class="mt-3 max-w-2xl text-sm leading-relaxed text-foreground/60">
+              My roles and tasks are diverse, spanning both technical and creative domains. I implement
+              UI/UX designs into functional, responsive websites compatible across devices and browsers,
+              and develop interactive features using frameworks like React, Angular, or Vue.js. On the
+              back end, I manage server-side logic, databases, and APIs that connect the front end and
+              back end, integrating third-party APIs as needed. As a full-stack developer, I ensure
+              seamless integration between front-end interfaces and back-end services while optimizing
+              for performance. Content management involves integrating and customizing CMS platforms
+              like WordPress, Joomla, or Drupal, along with custom plugins and themes, plus regular
+              updates, bug fixes, and security patches. I implement SEO best practices and analytics
+              tools like Google Analytics, prioritize security against threats and compliance with
+              regulations like GDPR, and collaborate with designers, content creators, and developers
+              through Agile/Scrum processes using tools like Jira or Trello. I also communicate directly
+              with clients to gather requirements, provide technical guidance, and offer training and
+              support.
+            </p>
+          </div>
+          <div class="sm:col-span-3 sm:text-right">
+            <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-foreground/45">May 2024 &mdash; Present</span>
+          </div>
+        </div>
+
+        <div class="reveal grid grid-cols-1 gap-2 border-l border-border pl-6 sm:grid-cols-12 sm:gap-6" style="transition-delay: 0.05s">
+          <div class="sm:col-span-9">
+            <h3 class="text-lg font-bold uppercase tracking-tight sm:text-xl">Freelance &mdash; Frontend Developer</h3>
+            <div class="mt-1 font-mono text-xs uppercase tracking-[0.2em] text-foreground/55">SmartLab LTD</div>
+            <p class="mt-3 max-w-2xl text-sm leading-relaxed text-foreground/60">
+              Had the exciting opportunity to design and implement a new platform for SmartDarasa as a
+              front-end developer &mdash; proud to have contributed to this innovative project shaping
+              the future of education.
+            </p>
+          </div>
+          <div class="sm:col-span-3 sm:text-right">
+            <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-foreground/45">Feb 2024 &mdash; May 2024</span>
+          </div>
+        </div>
+
+        <div class="reveal grid grid-cols-1 gap-2 border-l border-border pl-6 sm:grid-cols-12 sm:gap-6" style="transition-delay: 0.1s">
+          <div class="sm:col-span-9">
+            <h3 class="text-lg font-bold uppercase tracking-tight sm:text-xl">Senior Web Developer</h3>
+            <div class="mt-1 font-mono text-xs uppercase tracking-[0.2em] text-foreground/55">SmartDarasa LTD</div>
+            <p class="mt-3 max-w-2xl text-sm leading-relaxed text-foreground/60">
+              Led the design and architecture of complex web applications, ensuring scalability,
+              performance, and maintainability. Evaluated and recommended appropriate technologies and
+              frameworks, mentored junior developers, conducted code reviews, and promoted best coding
+              practices. Collaborated with project managers, designers, and cross-functional teams &mdash;
+              including UX/UI designers, backend developers, and QA engineers &mdash; to deliver
+              integrated, cohesive solutions, and resolved complex technical issues with innovative
+              approaches.
+            </p>
+          </div>
+          <div class="sm:col-span-3 sm:text-right">
+            <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-foreground/45">Dec 2022 &mdash; Dec 2023</span>
+          </div>
+        </div>
+
+        <div class="reveal grid grid-cols-1 gap-2 border-l border-border pl-6 sm:grid-cols-12 sm:gap-6" style="transition-delay: 0.15s">
+          <div class="sm:col-span-9">
+            <h3 class="text-lg font-bold uppercase tracking-tight sm:text-xl">Information Technology Technician</h3>
+            <div class="mt-1 font-mono text-xs uppercase tracking-[0.2em] text-foreground/55">Simba Software</div>
+            <p class="mt-3 max-w-2xl text-sm leading-relaxed text-foreground/60">
+              Installed, configured, and maintained computer hardware components, including desktops,
+              laptops, servers, and peripherals. Conducted routine maintenance to ensure reliability and
+              optimal performance, installed and updated software applications, and troubleshot
+              software-related issues in collaboration with users and vendors. Also resolved network
+              connectivity issues.
+            </p>
+          </div>
+          <div class="sm:col-span-3 sm:text-right">
+            <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-foreground/45">Aug 2021 &mdash; Sep 2022</span>
+          </div>
+        </div>
+
+        <div class="reveal grid grid-cols-1 gap-2 border-l border-border pl-6 sm:grid-cols-12 sm:gap-6" style="transition-delay: 0.2s">
+          <div class="sm:col-span-9">
+            <h3 class="text-lg font-bold uppercase tracking-tight sm:text-xl">Information Communication Technology Technician</h3>
+            <div class="mt-1 font-mono text-xs uppercase tracking-[0.2em] text-foreground/55">National Social Security Fund (NSSF)</div>
+            <p class="mt-3 max-w-2xl text-sm leading-relaxed text-foreground/60">
+              Provided technical support to end-users by troubleshooting and resolving hardware and
+              software issues, including computer malfunctions, network issues, and software errors.
+              Configured and maintained computer networks, including LANs and WANs, managed network
+              security measures to protect against unauthorized access and data breaches, and monitored
+              network performance and connectivity.
+            </p>
+          </div>
+          <div class="sm:col-span-3 sm:text-right">
+            <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-foreground/45">Jul 2017 &mdash; Dec 2019</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section class="mb-16 sm:mb-24">
+      <div class="reveal mb-8 flex items-center gap-3 sm:mb-12">
+        <span class="font-mono text-[10px] uppercase tracking-[0.3em] text-foreground/55 sm:text-xs">02</span>
+        <h2 data-split class="font-display text-[clamp(1.75rem,5vw,3.5rem)] font-black uppercase leading-[0.95] tracking-tight">Education</h2>
+        <div class="h-px flex-1 bg-border"></div>
+      </div>
+
+      <div class="space-y-8">
+        <div class="reveal grid grid-cols-1 gap-2 border-l border-border pl-6 sm:grid-cols-12 sm:gap-6">
+          <div class="sm:col-span-9">
+            <h3 class="text-lg font-bold uppercase tracking-tight sm:text-xl">University of Dodoma</h3>
+            <div class="mt-1 font-mono text-xs uppercase tracking-[0.2em] text-foreground/55">Bachelor of Software Engineering</div>
+          </div>
+          <div class="sm:col-span-3 sm:text-right">
+            <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-foreground/45">Aug 2019 &mdash; May 2022</span>
+          </div>
+        </div>
+
+        <div class="reveal grid grid-cols-1 gap-2 border-l border-border pl-6 sm:grid-cols-12 sm:gap-6" style="transition-delay: 0.05s">
+          <div class="sm:col-span-9">
+            <h3 class="text-lg font-bold uppercase tracking-tight sm:text-xl">Tanzania Public Service College</h3>
+            <div class="mt-1 font-mono text-xs uppercase tracking-[0.2em] text-foreground/55">Diploma of ICT</div>
+          </div>
+          <div class="sm:col-span-3 sm:text-right">
+            <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-foreground/45">Aug 2016 &mdash; May 2019</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="mb-16 sm:mb-24">
+      <div class="reveal mb-8 flex items-center gap-3 sm:mb-12">
+        <span class="font-mono text-[10px] uppercase tracking-[0.3em] text-foreground/55 sm:text-xs">03</span>
+        <h2 data-split class="font-display text-[clamp(1.75rem,5vw,3.5rem)] font-black uppercase leading-[0.95] tracking-tight">Skills</h2>
+        <div class="h-px flex-1 bg-border"></div>
+      </div>
+
+      <div class="reveal grid grid-cols-1 gap-10 sm:grid-cols-2">
+        <div>
+          <h3 class="mb-4 font-mono text-[10px] uppercase tracking-[0.3em] text-foreground/55">Programming Languages</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="inline-flex items-center gap-2 rounded-full border border-border bg-muted/50 px-3 py-1.5 text-[10px] font-mono uppercase tracking-[0.2em] text-foreground/65"><i class="fab fa-js-square"></i> JavaScript</span>
+            <span class="inline-flex items-center gap-2 rounded-full border border-border bg-muted/50 px-3 py-1.5 text-[10px] font-mono uppercase tracking-[0.2em] text-foreground/65"><i class="fab fa-php"></i> PHP</span>
+            <span class="inline-flex items-center gap-2 rounded-full border border-border bg-muted/50 px-3 py-1.5 text-[10px] font-mono uppercase tracking-[0.2em] text-foreground/65"><i class="fas fa-code"></i> C++</span>
+            <span class="inline-flex items-center gap-2 rounded-full border border-border bg-muted/50 px-3 py-1.5 text-[10px] font-mono uppercase tracking-[0.2em] text-foreground/65"><i class="fab fa-java"></i> Java</span>
+            <span class="inline-flex items-center gap-2 rounded-full border border-border bg-muted/50 px-3 py-1.5 text-[10px] font-mono uppercase tracking-[0.2em] text-foreground/65"><i class="fab fa-python"></i> Python</span>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="mb-4 font-mono text-[10px] uppercase tracking-[0.3em] text-foreground/55">Frameworks &amp; Libraries</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="inline-flex items-center gap-2 rounded-full border border-border bg-muted/50 px-3 py-1.5 text-[10px] font-mono uppercase tracking-[0.2em] text-foreground/65"><i class="fab fa-react"></i> React</span>
+            <span class="inline-flex items-center gap-2 rounded-full border border-border bg-muted/50 px-3 py-1.5 text-[10px] font-mono uppercase tracking-[0.2em] text-foreground/65"><i class="fab fa-laravel"></i> Laravel</span>
+            <span class="inline-flex items-center gap-2 rounded-full border border-border bg-muted/50 px-3 py-1.5 text-[10px] font-mono uppercase tracking-[0.2em] text-foreground/65"><i class="fab fa-react"></i> React Native</span>
+            <span class="inline-flex items-center gap-2 rounded-full border border-border bg-muted/50 px-3 py-1.5 text-[10px] font-mono uppercase tracking-[0.2em] text-foreground/65"><i class="fas fa-layer-group"></i> Next.js</span>
+            <span class="inline-flex items-center gap-2 rounded-full border border-border bg-muted/50 px-3 py-1.5 text-[10px] font-mono uppercase tracking-[0.2em] text-foreground/65"><i class="fab fa-bootstrap"></i> Bootstrap</span>
+            <span class="inline-flex items-center gap-2 rounded-full border border-border bg-muted/50 px-3 py-1.5 text-[10px] font-mono uppercase tracking-[0.2em] text-foreground/65"><i class="fas fa-wind"></i> Tailwind</span>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="mb-4 font-mono text-[10px] uppercase tracking-[0.3em] text-foreground/55">Operating Systems</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="inline-flex items-center gap-2 rounded-full border border-border bg-muted/50 px-3 py-1.5 text-[10px] font-mono uppercase tracking-[0.2em] text-foreground/65"><i class="fab fa-linux"></i> Linux</span>
+            <span class="inline-flex items-center gap-2 rounded-full border border-border bg-muted/50 px-3 py-1.5 text-[10px] font-mono uppercase tracking-[0.2em] text-foreground/65"><i class="fab fa-apple"></i> MacOS</span>
+            <span class="inline-flex items-center gap-2 rounded-full border border-border bg-muted/50 px-3 py-1.5 text-[10px] font-mono uppercase tracking-[0.2em] text-foreground/65"><i class="fab fa-windows"></i> Windows</span>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="mb-4 font-mono text-[10px] uppercase tracking-[0.3em] text-foreground/55">Tools</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="inline-flex items-center gap-2 rounded-full border border-border bg-muted/50 px-3 py-1.5 text-[10px] font-mono uppercase tracking-[0.2em] text-foreground/65"><i class="fab fa-figma"></i> Figma</span>
+            <span class="inline-flex items-center gap-2 rounded-full border border-border bg-muted/50 px-3 py-1.5 text-[10px] font-mono uppercase tracking-[0.2em] text-foreground/65"><i class="fas fa-image"></i> Photoshop</span>
+            <span class="inline-flex items-center gap-2 rounded-full border border-border bg-muted/50 px-3 py-1.5 text-[10px] font-mono uppercase tracking-[0.2em] text-foreground/65"><i class="fas fa-palette"></i> Canva</span>
+            <span class="inline-flex items-center gap-2 rounded-full border border-border bg-muted/50 px-3 py-1.5 text-[10px] font-mono uppercase tracking-[0.2em] text-foreground/65"><i class="fas fa-code"></i> VSCode</span>
+            <span class="inline-flex items-center gap-2 rounded-full border border-border bg-muted/50 px-3 py-1.5 text-[10px] font-mono uppercase tracking-[0.2em] text-foreground/65"><i class="fas fa-laptop-code"></i> WebStorm</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Awards -->
+    <section class="mb-16 sm:mb-24">
+      <div class="reveal mb-8 flex items-center gap-3 sm:mb-12">
+        <span class="font-mono text-[10px] uppercase tracking-[0.3em] text-foreground/55 sm:text-xs">04</span>
+        <h2 data-split class="font-display text-[clamp(1.75rem,5vw,3.5rem)] font-black uppercase leading-[0.95] tracking-tight">Awards &amp; Certifications</h2>
+        <div class="h-px flex-1 bg-border"></div>
+      </div>
+
+      <ul class="reveal grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6">
+        <li class="flex items-start gap-3 border border-border bg-muted/30 p-4">
+          <i data-lucide="award" class="mt-0.5 h-5 w-5 shrink-0 text-foreground/55"></i>
+          <span class="text-sm leading-relaxed text-foreground/70 sm:text-base">Udemy &mdash; The Complete Full-Stack Web Development Bootcamp</span>
+        </li>
+        <li class="flex items-start gap-3 border border-border bg-muted/30 p-4">
+          <i data-lucide="award" class="mt-0.5 h-5 w-5 shrink-0 text-foreground/55"></i>
+          <span class="text-sm leading-relaxed text-foreground/70 sm:text-base">Coursera &mdash; Meta Programming with JavaScript</span>
+        </li>
+        <li class="flex items-start gap-3 border border-border bg-muted/30 p-4">
+          <i data-lucide="award" class="mt-0.5 h-5 w-5 shrink-0 text-foreground/55"></i>
+          <span class="text-sm leading-relaxed text-foreground/70 sm:text-base">Coursera &mdash; Meta Introduction to Mobile Development</span>
+        </li>
+        <li class="flex items-start gap-3 border border-border bg-muted/30 p-4">
+          <i data-lucide="award" class="mt-0.5 h-5 w-5 shrink-0 text-foreground/55"></i>
+          <span class="text-sm leading-relaxed text-foreground/70 sm:text-base">Cisco &mdash; University of Dodoma Cisco Networking Academy Cybersecurity</span>
+        </li>
+        <li class="flex items-start gap-3 border border-border bg-muted/30 p-4">
+          <i data-lucide="award" class="mt-0.5 h-5 w-5 shrink-0 text-foreground/55"></i>
+          <span class="text-sm leading-relaxed text-foreground/70 sm:text-base">University of Dar es Salaam &mdash; Graduates Entrepreneurship Program (GEP)</span>
+        </li>
+        <li class="flex items-start gap-3 border border-border bg-muted/30 p-4">
+          <i data-lucide="award" class="mt-0.5 h-5 w-5 shrink-0 text-foreground/55"></i>
+          <span class="text-sm leading-relaxed text-foreground/70 sm:text-base">Basic Technician Certificate in Information and Communication Technology</span>
+        </li>
+        <li class="flex items-start gap-3 border border-border bg-muted/30 p-4">
+          <i data-lucide="award" class="mt-0.5 h-5 w-5 shrink-0 text-foreground/55"></i>
+          <span class="text-sm leading-relaxed text-foreground/70 sm:text-base">Diploma in Computing &amp; Information Communication Technology</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Languages -->
+    <section>
+      <div class="reveal mb-8 flex items-center gap-3 sm:mb-12">
+        <span class="font-mono text-[10px] uppercase tracking-[0.3em] text-foreground/55 sm:text-xs">05</span>
+        <h2 data-split class="font-display text-[clamp(1.75rem,5vw,3.5rem)] font-black uppercase leading-[0.95] tracking-tight">Languages</h2>
+        <div class="h-px flex-1 bg-border"></div>
+      </div>
+
+      <div class="reveal grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6">
+        <div class="flex items-center gap-3 border border-border bg-muted/30 p-4">
+          <i data-lucide="languages" class="h-5 w-5 shrink-0 text-foreground/55"></i>
+          <span class="text-sm leading-relaxed text-foreground/70 sm:text-base">English</span>
+        </div>
+        <div class="flex items-center gap-3 border border-border bg-muted/30 p-4">
+          <i data-lucide="languages" class="h-5 w-5 shrink-0 text-foreground/55"></i>
+          <span class="text-sm leading-relaxed text-foreground/70 sm:text-base">Swahili</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="relative z-10 border-t border-border px-4 py-10 sm:px-6 md:px-10 lg:px-14 xl:px-20">
+    <div class="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+      <span class="font-mono text-[10px] uppercase tracking-[0.25em] text-foreground/45">Dar es Salaam, Tanzania</span>
+      <div class="flex items-center gap-3">
+        <a href="https://github.com/Wisdom-Kunambi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"
+          class="flex h-9 w-9 items-center justify-center rounded-full border border-border text-foreground/55 transition-all hover:border-foreground/40 hover:bg-muted hover:text-foreground">
+          <i class="fab fa-github text-base"></i>
+        </a>
+        <a href="https://linkedin.com/in/waziri-kunambi" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"
+          class="flex h-9 w-9 items-center justify-center rounded-full border border-border text-foreground/55 transition-all hover:border-foreground/40 hover:bg-muted hover:text-foreground">
+          <i class="fab fa-linkedin text-base"></i>
+        </a>
+        <a href="https://twitter.com/KunambiWaziri" target="_blank" rel="noopener noreferrer" aria-label="X / Twitter"
+          class="flex h-9 w-9 items-center justify-center rounded-full border border-border text-foreground/55 transition-all hover:border-foreground/40 hover:bg-muted hover:text-foreground">
+          <i class="fab fa-twitter text-base"></i>
+        </a>
+      </div>
+      <span class="font-mono text-[10px] uppercase tracking-[0.25em] text-foreground/45">&copy; <span data-year></span> Waziri Kunambi</span>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+
+</html>
