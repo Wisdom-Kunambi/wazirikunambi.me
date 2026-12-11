@@ -116,7 +116,7 @@ export const biography: string[] = [
 export const expertise = [
     {
         title: 'Software engineering',
-        text: 'Full-stack web applications with Laravel, PHP, Node.js, and MySQL: scalable architecture, secure authentication, and REST API integration.',
+        text: 'Full-stack web applications with Laravel, PHP, Java Spring Boot, Node.js, and MySQL, plus mobile apps with Flutter: scalable architecture, secure authentication, and REST API integration.',
     },
     {
         title: 'Front-end development',
@@ -157,9 +157,15 @@ export const techGroups: TechGroup[] = [
         items: [
             { name: 'Laravel', icon: 'SiLaravel' },
             { name: 'PHP', icon: 'SiPhp' },
+            { name: 'Java', icon: 'FaJava' },
+            { name: 'Spring Boot', icon: 'SiSpringboot' },
             { name: 'Node.js', icon: 'FaNodeJs' },
             { name: 'Python', icon: 'FaPython' },
         ],
+    },
+    {
+        title: 'Mobile',
+        items: [{ name: 'Flutter', icon: 'SiFlutter' }],
     },
     {
         title: 'Database',

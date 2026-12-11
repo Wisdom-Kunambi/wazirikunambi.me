@@ -7,6 +7,7 @@ import {
     FaGitAlt,
     FaGithub,
     FaHtml5,
+    FaJava,
     FaJsSquare,
     FaLinkedin,
     FaLinux,
@@ -19,11 +20,13 @@ import {
 import {
     SiBitbucket,
     SiFirebase,
+    SiFlutter,
     SiLaravel,
     SiMysql,
     SiNextdotjs,
     SiPhp,
     SiPostman,
+    SiSpringboot,
     SiTailwindcss,
 } from 'react-icons/si';
 import type { IconType } from 'react-icons';
@@ -37,6 +40,7 @@ const icons: Record<string, IconType> = {
     FaGitAlt,
     FaGithub,
     FaHtml5,
+    FaJava,
     FaJsSquare,
     FaLinkedin,
     FaLinux,
@@ -47,10 +51,12 @@ const icons: Record<string, IconType> = {
     FaTwitter,
     SiBitbucket,
     SiFirebase,
+    SiFlutter,
     SiLaravel,
     SiNextdotjs,
     SiPhp,
     SiPostman,
+    SiSpringboot,
     SiTailwindcss,
     SiMysql,
 };
