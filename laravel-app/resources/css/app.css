@@ -243,7 +243,7 @@ html.lenis.lenis-stopped {
 }
 
 /* Column that stays in view while its taller neighbour scrolls, where the screen is tall enough to show all of it */
-@media (min-width: 1280px) and (min-height: 580px), (min-width: 1024px) and (min-height: 660px) {
+@media (min-width: 1280px) and (min-height: 600px), (min-width: 1024px) and (min-height: 690px) {
     .pin-column {
         position: sticky;
         top: 6rem;

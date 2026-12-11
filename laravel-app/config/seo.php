@@ -42,7 +42,7 @@ return [
         ],
         'knows_about' => [
             'Software Engineering', 'Front-End Development', 'Artificial Intelligence Integration',
-            'JavaScript', 'React', 'Next.js', 'Laravel', 'PHP', 'MySQL', 'API Integration', 'UI/UX Implementation',
+            'JavaScript', 'React', 'Next.js', 'Laravel', 'PHP', 'Java', 'Spring Boot', 'Flutter', 'Mobile App Development', 'MySQL', 'API Integration', 'UI/UX Implementation',
         ],
         'languages' => ['English', 'Swahili'],
         // Personal profiles only. KiooTech's company page belongs to the organization below.

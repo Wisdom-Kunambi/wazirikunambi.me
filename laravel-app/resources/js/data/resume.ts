@@ -104,9 +104,15 @@ export const skillGroups: SkillGroup[] = [
         skills: [
             { name: 'Laravel', icon: 'SiLaravel' },
             { name: 'PHP', icon: 'SiPhp' },
+            { name: 'Java', icon: 'FaJava' },
+            { name: 'Spring Boot', icon: 'SiSpringboot' },
             { name: 'Node.js', icon: 'FaNodeJs' },
             { name: 'Python', icon: 'FaPython' },
         ],
+    },
+    {
+        title: 'Mobile',
+        skills: [{ name: 'Flutter', icon: 'SiFlutter' }],
     },
     {
         title: 'Database',

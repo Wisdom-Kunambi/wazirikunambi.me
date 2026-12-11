@@ -7,7 +7,7 @@ import {
 import React, { useLayoutEffect, useRef, useState } from 'react';
 
 const TECH_STRING =
-    'React • Next.js • TypeScript • JavaScript • Node.js • Express.js • Python • PostgreSQL • MongoDB • Tailwind CSS • GSAP • Three.js • Git • Docker • AWS • GraphQL • Redis • HTML5 • CSS3 • Laravel • PHP • MySQL • ';
+    'React • Next.js • TypeScript • JavaScript • Node.js • Express.js • Python • PostgreSQL • MongoDB • Tailwind CSS • GSAP • Three.js • Git • Docker • AWS • GraphQL • Redis • HTML5 • CSS3 • Laravel • PHP • Spring Boot • Flutter • MySQL • ';
 
 function useElementWidth<T extends HTMLElement>(ref: React.RefObject<T | null>): number {
     const [width, setWidth] = useState(0);
