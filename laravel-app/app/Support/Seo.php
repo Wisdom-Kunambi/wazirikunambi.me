@@ -81,6 +81,7 @@ class Seo
                 ...$orgRef,
                 'name' => $org['name'],
                 'url' => $org['url'],
+                'foundingDate' => $org['founding_date'],
                 'slogan' => $org['slogan'],
                 'founder' => $personRef,
                 'sameAs' => $org['same_as'],

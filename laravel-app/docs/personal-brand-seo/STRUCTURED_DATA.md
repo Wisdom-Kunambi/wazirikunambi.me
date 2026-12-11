@@ -5,7 +5,7 @@ Every page carries one JSON-LD graph, built by `App\Support\Seo::graph()` from `
 | Node | Stable @id | Purpose |
 | --- | --- | --- |
 | Person | `https://wazirikunambi.me/#person` | Waziri Kunambi: photos, roles, contact, profiles |
-| Organization | `https://kiootech.wazirikunambi.me/#organization` | KiooTech, founded by the Person |
+| Organization | `https://kiootech.africa/#organization` | KiooTech, founded by the Person |
 | WebSite | `https://wazirikunambi.me/#website` | Site name |
 | WebPage / ProfilePage / CollectionPage / ContactPage | page URL + `#webpage` | `/about` is the ProfilePage |
 | BreadcrumbList | none | Inner pages |

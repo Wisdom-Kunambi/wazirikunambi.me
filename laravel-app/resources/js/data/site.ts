@@ -29,10 +29,81 @@ export const profileLinks = [
     { label: 'X / Twitter', href: socialLinks.twitter },
 ];
 
+export const whatsappUrl = `https://wa.me/${phone.e164.slice(1)}`;
+
 export const kiootech = {
-    url: 'https://kiootech.wazirikunambi.me/',
+    url: 'https://kiootech.africa/',
+    tagline: 'Reflecting Challenges. Engineering Solutions.',
     description:
-        'Waziri Kunambi is the Founder & CTO of KiooTech, a technology company built on the principle that every business challenge carries a digital solution. KiooTech delivers website development, systems development, and AI-powered products.',
+        'Waziri Kunambi is the Founder & CTO of KiooTech, a technology company that engineers websites, systems, brands, campaigns, and AI integrations that turn real challenges into results.',
+    services: ['Website Development', 'Systems Development', 'Branding', 'Marketing', 'AI Integration'],
+    belief: 'Every business challenge carries the seed of a digital solution.',
+    ideas: [
+        {
+            label: 'The meaning',
+            title: 'Our name',
+            text: '"Kioo" is Swahili for "mirror." It captures our philosophy: we hold a mirror to the real-world problems businesses and communities face, examine them with clarity, and reflect back purpose-built technology that drives measurable change.',
+        },
+        {
+            label: 'Since 1 March 2026',
+            title: 'Our foundation',
+            text: 'KiooTech is committed to delivering high-quality, innovative digital services to organisations across the region, bringing website development, systems development, branding, and marketing together under one roof.',
+        },
+        {
+            label: 'Our philosophy',
+            title: 'Our belief',
+            text: 'We believe technology is not merely a tool but a transformative force. Every engagement starts from that conviction, shaping how we advise, design, and build for our clients.',
+        },
+        {
+            label: 'Every stage',
+            title: 'Our partnership',
+            text: 'We partner with our clients at every stage of their digital journey, from initial concept and design through to deployment, growth, and continuous improvement.',
+        },
+    ],
+};
+
+export const problemSolver = {
+    headline: ['Reflecting challenges.', 'Engineering solutions.'],
+    intro: 'Waziri Kunambi is a problem solver. The work starts by listening to the challenges people face in business, society, the environment, and beyond, then answering them with modern, professional technology.',
+    summary:
+        'I am a problem solver first. I listen to the challenges people face in business, society, and the environment, then engineer modern technology that solves them.',
+    steps: [
+        {
+            title: 'Listen',
+            text: 'Hear the problem from the people who live with it: what slows them down, what it costs them, and what a better day would look like.',
+        },
+        {
+            title: 'Reflect',
+            text: 'Hold a mirror to the challenge. Find the real cause, agree on what success means, and choose the simplest technology that gets there.',
+        },
+        {
+            title: 'Engineer',
+            text: 'Design, build, and launch a solution people enjoy using, then keep improving it as their needs grow.',
+        },
+    ],
+    // Capabilities, not client results. Only name a project here if it is in data/projects.ts.
+    areas: [
+        {
+            title: 'Business',
+            challenge: 'Slow manual work, scattered records, and customers who cannot find you online.',
+            solution: 'Websites, business systems, and AI integrations that save time, organise information, and bring customers closer.',
+        },
+        {
+            title: 'Society',
+            challenge: 'Students and communities held back by limited access to knowledge and services.',
+            solution: 'Accessible digital platforms, like SmartDarasa, which uses 2D/3D, AI, AR and VR to bring science concepts to life for students.',
+        },
+        {
+            title: 'Environment',
+            challenge: 'Environmental problems that are hard to see, measure, and act on in time.',
+            solution: 'Data collection tools, clear dashboards, and AI that can turn raw information into timely decisions.',
+        },
+        {
+            title: 'And beyond',
+            challenge: 'A challenge that does not fit any category, or that nobody has solved yet.',
+            solution: 'A fresh look, a working prototype, and a solution shaped around the people who will use it.',
+        },
+    ],
 };
 
 export const biography: string[] = [

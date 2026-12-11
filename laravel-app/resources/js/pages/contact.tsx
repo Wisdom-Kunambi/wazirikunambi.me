@@ -3,14 +3,14 @@ import { FaGithub, FaInstagram, FaLinkedin, FaTwitter, FaWhatsapp } from 'react-
 import { ContactForm } from '@/components/site/contact-form';
 import { SiteFooter } from '@/components/site/site-footer';
 import { SplitHeading } from '@/components/site/split-heading';
-import { location, phone, socialLinks } from '@/data/site';
+import { location, phone, socialLinks, whatsappUrl } from '@/data/site';
 import SiteLayout from '@/layouts/site-layout';
 import { trackEvent } from '@/lib/analytics';
 
 const channels = [
     { label: 'Email', value: socialLinks.email, href: `mailto:${socialLinks.email}`, Icon: Mail },
     { label: 'Phone', value: phone.display, href: `tel:${phone.e164}`, Icon: Phone },
-    { label: 'WhatsApp', value: 'Send a message', href: `https://wa.me/${phone.e164.slice(1)}`, Icon: FaWhatsapp },
+    { label: 'WhatsApp', value: 'Send a message', href: whatsappUrl, Icon: FaWhatsapp },
     { label: 'Location', value: location, href: null, Icon: MapPin },
 ];
 

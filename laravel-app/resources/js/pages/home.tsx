@@ -26,7 +26,7 @@ import {
     HeroTechChips,
 } from '@/components/site/hero-interactive';
 import { ProjectsScrollSection } from '@/components/site/projects-scroll-section';
-import { aboutParagraphs, socialLinks, techGroups } from '@/data/site';
+import { aboutParagraphs, socialLinks, techGroups, kiootech, problemSolver } from '@/data/site';
 import { trackEvent } from '@/lib/analytics';
 import { SITE_BASE } from '@/lib/utils';
 import SiteLayout from '@/layouts/site-layout';
@@ -274,6 +274,10 @@ export default function Home() {
                         />
                         <FramedPhoto name="profile" sizes="(min-width: 640px) 384px, 92vw" frameClassName="aspect-square max-w-sm" />
                         <p className="max-w-lg text-sm leading-relaxed text-foreground/70 sm:text-base md:text-lg">{aboutParagraphs[0]}</p>
+                        <div className="max-w-lg border-l-2 border-foreground pl-5">
+                            <p className="text-base font-bold sm:text-lg">{kiootech.tagline}</p>
+                            <p className="mt-2 text-sm leading-relaxed text-foreground/75 sm:text-base">{problemSolver.summary}</p>
+                        </div>
                         <p className="max-w-lg text-sm leading-relaxed text-foreground/55 sm:text-base">{aboutParagraphs[1]}</p>
                         <p className="max-w-lg text-sm leading-relaxed text-foreground/55 sm:text-base">{aboutParagraphs[2]}</p>
                         <a

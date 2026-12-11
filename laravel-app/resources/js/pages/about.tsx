@@ -1,6 +1,7 @@
 import { ArrowUpRight } from 'lucide-react';
 import { KiooTechSection } from '@/components/site/kiootech-section';
 import { FramedPhoto } from '@/components/site/photo';
+import { ProblemSolverSection } from '@/components/site/problem-solver-section';
 import { Reveal } from '@/components/site/reveal';
 import { SiteFooter } from '@/components/site/site-footer';
 import { SplitHeading } from '@/components/site/split-heading';
@@ -87,6 +88,8 @@ export default function About() {
                 </div>
             </section>
 
+            <ProblemSolverSection />
+
             <section className={SECTION}>
                 <Reveal>
                     <span className={EYEBROW}>What I do</span>
@@ -102,7 +105,7 @@ export default function About() {
                 </div>
             </section>
 
-            <KiooTechSection />
+            <KiooTechSection detailed />
 
             <section className={SECTION}>
                 <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">

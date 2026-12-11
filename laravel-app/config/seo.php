@@ -56,7 +56,8 @@ return [
 
     'organization' => [
         'name' => 'KiooTech',
-        'url' => 'https://kiootech.wazirikunambi.me/',
+        'url' => 'https://kiootech.africa/',
+        'founding_date' => '2026-03-01',
         'slogan' => 'Reflecting Challenges. Engineering Solutions.',
         'same_as' => ['https://www.linkedin.com/company/kiootech/'],
     ],

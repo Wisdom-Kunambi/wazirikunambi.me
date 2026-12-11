@@ -16,14 +16,18 @@
             })();
         </script>
 
+        {{-- Matches --background in app.css, so the page never opens on a white screen. --}}
+        <style>
+            html { background-color: oklch(0.96 0.01 90); }
+            html.dark { background-color: oklch(0 0 0); }
+        </style>
+
         <link rel="icon" href="/favicon.ico" sizes="any">
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
         <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
         <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet" />
+        <link rel="preload" as="font" type="font/woff2" href="{{ Vite::asset('resources/fonts/geist-mono-latin.woff2') }}" crossorigin>
 
         @if (config('services.recaptcha.site_key'))
             <script src="https://www.google.com/recaptcha/api.js?render={{ config('services.recaptcha.site_key') }}" async defer></script>
@@ -43,7 +47,9 @@
 
         @routes
         @viteReactRefresh
-        @vite(['resources/js/app.tsx', "resources/js/pages/{$page['component']}.tsx"])
+        {{-- The CSS is listed so `npm run dev` also links it: imported from JS alone, Vite
+             injects it late and the prerendered HTML shows unstyled first. --}}
+        @vite(['resources/css/app.css', 'resources/js/app.tsx', "resources/js/pages/{$page['component']}.tsx"])
         <noscript>
             <style>
                 #app .reveal, #app .stagger-item, #app .split-word-inner, #app [style*='opacity:0'] { opacity: 1 !important; transform: none !important; }
