@@ -1,5 +1,6 @@
 import { Head, usePage } from '@inertiajs/react';
 import { useEffect, useState, type ReactNode } from 'react';
+import { listenForPreview, usePreviewVersion, type Content } from '@/cms/content';
 import { PageTransition } from '@/components/site/page-transition';
 import { ScrollProgress } from '@/components/site/scroll-progress';
 import { ShootToggle } from '@/components/site/shoot-toggle';
@@ -68,15 +69,20 @@ function AnchorScroll() {
 
 export default function SiteLayout({ title, children }: SiteLayoutProps) {
     const [menuOpen, setMenuOpen] = useState(false);
-    const { seo } = usePage<SharedData>().props;
+    const { seo, content, snapshot } = usePage<SharedData & { content: Content; snapshot?: boolean }>().props;
+    const previewVersion = usePreviewVersion();
+    useEffect(() => listenForPreview(content), [content]);
     useScrollDepthTracking();
 
     return (
         <LenisProvider>
-            <Head title={seo?.title ?? title}>
-                {seo && <meta head-key="description" name="description" content={seo.description} />}
-                {seo && <link head-key="canonical" rel="canonical" href={seo.canonical} />}
-            </Head>
+            {/* Skipped while the admin renders pages to HTML, or it would change the admin's own title. */}
+            {!snapshot && (
+                <Head title={seo?.title ?? title}>
+                    {seo && <meta head-key="description" name="description" content={seo.description} />}
+                    {seo && <link head-key="canonical" rel="canonical" href={seo.canonical} />}
+                </Head>
+            )}
 
             <AnchorScroll />
 
@@ -92,7 +98,10 @@ export default function SiteLayout({ title, children }: SiteLayoutProps) {
 
             <ShootToggle />
 
-            <main className="relative z-10 w-full overflow-x-hidden supports-[overflow:clip]:overflow-x-clip">{children}</main>
+            <main className="relative z-10 w-full overflow-x-hidden supports-[overflow:clip]:overflow-x-clip">
+                {/* One element to swap: GSAP moves pinned sections, so React can't remove them one by one. */}
+                <div key={previewVersion}>{children}</div>
+            </main>
         </LenisProvider>
     );
 }

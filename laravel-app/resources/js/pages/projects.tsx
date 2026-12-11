@@ -5,9 +5,12 @@ import { SiteFooter } from '@/components/site/site-footer';
 import { SplitHeading } from '@/components/site/split-heading';
 import { TiltCard } from '@/components/site/tilt-card';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
-import { type Project, projects } from '@/data/projects';
+import { asset, lines, useContent, type Content } from '@/cms/content';
+
 import SiteLayout from '@/layouts/site-layout';
 import { trackEvent } from '@/lib/analytics';
+
+type Project = Content['projects']['items'][number];
 
 const COMING_SOON_MESSAGE = "Not public yet — launching with an upcoming campaign.";
 
@@ -19,6 +22,8 @@ function projectTagsLine(project: Project): string {
 }
 
 export default function Projects() {
+    const { heading, intro, footnote, items: projects } = useContent().projects;
+
     return (
         <SiteLayout title="Projects by Waziri Kunambi">
             <div className="relative z-10 w-full overflow-x-hidden px-4 pt-28 pb-20 sm:px-6 sm:pt-32 md:px-10 lg:px-14 xl:px-20">
@@ -26,12 +31,11 @@ export default function Projects() {
                     <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-foreground/55 sm:text-xs">Portfolio</span>
                     <SplitHeading
                         as="h1"
-                        lines={['Projects by', 'Waziri Kunambi']}
+                        lines={lines(heading)}
                         className="mt-4 font-display text-[clamp(2.4rem,9vw,5.5rem)] font-black uppercase leading-[0.92] tracking-tight"
                     />
                     <p className="mt-4 max-w-xl text-sm leading-relaxed text-foreground/60 sm:text-base">
-                        A selection of platforms and applications I&apos;ve helped design, build, and ship spanning front-end interfaces,
-                        full-stack web apps, and personal builds.
+                        {intro}
                     </p>
                 </Reveal>
 
@@ -40,7 +44,7 @@ export default function Projects() {
                         <Reveal key={project.slug} as="article" id={project.slug} delay={index % 3 === 1 ? 0.1 : index % 3 === 2 ? 0.2 : undefined} className="scroll-mt-28">
                             <TiltCard className="card-hover corner-accents group relative aspect-16/10 overflow-hidden rounded-sm border border-border bg-muted/40">
                                 <img
-                                    src={project.image}
+                                    src={asset(project.image)}
                                     alt={`${project.title}, a project by Waziri Kunambi`}
                                     loading={index < 3 ? 'eager' : 'lazy'}
                                     decoding="async"
@@ -61,7 +65,7 @@ export default function Projects() {
                                         Featured
                                     </span>
                                 )}
-                                {(project.comingSoon || project.launchingSoon) && (
+                                {project.status !== 'live' && (
                                     <span className="inline-flex items-center gap-1.5 rounded-sm border border-border bg-muted/80 px-2 py-0.5 font-mono text-[9px] uppercase tracking-widest text-foreground/50 sm:text-[10px]">
                                         <span className="relative flex h-1.5 w-1.5 shrink-0">
                                             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-amber-500/40" />
@@ -81,7 +85,7 @@ export default function Projects() {
                             <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-foreground/60 sm:text-base">{project.description}</p>
 
                             <div className="mt-4 flex flex-wrap gap-3">
-                                {project.comingSoon ? (
+                                {project.status === 'locked' ? (
                                     <TooltipProvider delayDuration={150}>
                                         <Tooltip>
                                             <TooltipTrigger asChild>
@@ -103,7 +107,7 @@ export default function Projects() {
                                             </TooltipContent>
                                         </Tooltip>
                                     </TooltipProvider>
-                                ) : (
+                                ) : project.url && (
                                     <a
                                         href={project.url}
                                         target="_blank"
@@ -115,15 +119,15 @@ export default function Projects() {
                                         <ArrowUpRight className="h-3.5 w-3.5" />
                                     </a>
                                 )}
-                                {project.secondaryUrl && (
+                                {project.sourceUrl && (
                                     <a
-                                        href={project.secondaryUrl.href}
+                                        href={project.sourceUrl}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        onClick={() => trackEvent('project_link_click', { project: project.title, url: project.secondaryUrl!.href })}
+                                        onClick={() => trackEvent('project_link_click', { project: project.title, url: project.sourceUrl })}
                                         className="btn-shine inline-flex items-center gap-2 rounded-full border border-border px-4 py-2.5 text-[10px] font-mono uppercase tracking-[0.24em] text-foreground/70 hover:border-foreground/40 hover:bg-muted hover:text-foreground"
                                     >
-                                        <span>{project.secondaryUrl.label}</span>
+                                        <span>View source</span>
                                         <FaGithub className="text-sm" />
                                     </a>
                                 )}
@@ -134,7 +138,7 @@ export default function Projects() {
 
                 <Reveal className="mt-16 border-t border-border pt-8 sm:mt-20">
                     <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-foreground/45 sm:text-xs">
-                        Always open to new ideas and collaborations — let&apos;s build something together.
+                        {footnote}
                     </p>
                 </Reveal>
             </div>

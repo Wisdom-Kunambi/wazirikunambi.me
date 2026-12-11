@@ -21,8 +21,10 @@
     <meta property="og:description" content="{{ $seo['description'] }}">
     <meta property="og:url" content="{{ $seo['canonical'] }}">
     <meta property="og:image" content="{{ Seo::url($share['path']) }}">
-    <meta property="og:image:width" content="{{ $share['width'] }}">
-    <meta property="og:image:height" content="{{ $share['height'] }}">
+    @if ($share['width'])
+        <meta property="og:image:width" content="{{ $share['width'] }}">
+        <meta property="og:image:height" content="{{ $share['height'] }}">
+    @endif
     <meta property="og:image:alt" content="{{ $share['alt'] }}">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="{{ $seo['title'] }}">

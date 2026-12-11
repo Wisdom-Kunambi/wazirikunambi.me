@@ -1,9 +1,12 @@
 import { Link } from '@inertiajs/react';
 import { ArrowUp, Mail } from 'lucide-react';
-import { FaGithub, FaInstagram, FaLinkedin, FaTwitter } from 'react-icons/fa';
-import { navLinks, socialLinks } from '@/data/site';
+import { useContent } from '@/cms/content';
+import { useSocialLinks } from '@/components/site/social-links';
+import { navLinks } from '@/data/site';
 
 export function SiteFooter() {
+    const { profile } = useContent();
+    const socials = useSocialLinks();
     const iconLinkClass =
         'group flex h-9 w-9 items-center justify-center rounded-full border border-border bg-muted/40 text-foreground/55 transition-all hover:border-foreground/40 hover:bg-muted hover:text-foreground';
 
@@ -64,7 +67,7 @@ export function SiteFooter() {
                         className="select-none text-center font-display text-[clamp(2.5rem,10vw,9rem)] leading-none font-black uppercase text-foreground/[0.12] dark:text-foreground/[0.18]"
                         aria-hidden="true"
                     >
-                        Waziri Kunambi
+                        {profile.name}
                     </p>
                 </div>
 
@@ -72,27 +75,20 @@ export function SiteFooter() {
                 <div className="flex flex-col-reverse items-center justify-between gap-6 sm:flex-row">
                     <div className="flex flex-col items-center gap-2 text-center sm:flex-row sm:gap-6 sm:text-left">
                         <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-foreground/45">
-                            &copy; {new Date().getFullYear()} Waziri Kunambi
+                            &copy; {new Date().getFullYear()} {profile.name}
                         </span>
                         <span className="hidden text-foreground/15 sm:block">|</span>
-                        <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-foreground/45">Dar es Salaam, Tanzania</span>
+                        <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-foreground/45">{profile.location}</span>
                     </div>
                     <div className="flex items-center gap-3">
-                        <a href={`mailto:${socialLinks.email}`} aria-label="Email" className={iconLinkClass}>
+                        <a href={`mailto:${profile.email}`} aria-label="Email" className={iconLinkClass}>
                             <Mail className="h-4 w-4" />
                         </a>
-                        <a href={socialLinks.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className={iconLinkClass}>
-                            <FaGithub className="text-base" />
-                        </a>
-                        <a href={socialLinks.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className={iconLinkClass}>
-                            <FaLinkedin className="text-base" />
-                        </a>
-                        <a href={socialLinks.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className={iconLinkClass}>
-                            <FaInstagram className="text-base" />
-                        </a>
-                        <a href={socialLinks.twitter} target="_blank" rel="noopener noreferrer" aria-label="X / Twitter" className={iconLinkClass}>
-                            <FaTwitter className="text-base" />
-                        </a>
+                        {socials.map(({ id, label, href, Icon }) => (
+                            <a key={id} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className={iconLinkClass}>
+                                <Icon className="text-base" />
+                            </a>
+                        ))}
                     </div>
                 </div>
             </div>

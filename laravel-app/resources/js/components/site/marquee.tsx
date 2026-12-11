@@ -1,12 +1,14 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useEffect, useRef } from 'react';
+import { useContent } from '@/cms/content';
 
 if (typeof window !== 'undefined') {
     gsap.registerPlugin(ScrollTrigger);
 }
 
 export function Marquee() {
+    const { services } = useContent();
     const sectionRef = useRef<HTMLDivElement>(null);
     const trackTopRef = useRef<HTMLDivElement>(null);
     const trackBottomRef = useRef<HTMLDivElement>(null);
@@ -104,6 +106,7 @@ export function Marquee() {
     return (
         <section
             ref={sectionRef}
+            id="services"
             className="relative overflow-hidden bg-background py-16 sm:py-20 md:py-24"
         >
             {/* DESKTOP */}
@@ -114,41 +117,39 @@ export function Marquee() {
                 <div className="w-full flex flex-col justify-center gap-12 lg:gap-14">
                     <div ref={trackTopRef} className="flex items-center whitespace-nowrap will-change-transform">
                         <span className="text-[clamp(6rem,12vw,14rem)] font-black text-foreground leading-[0.9] tracking-tighter select-none">
-                            Web Dev
+                            {services.topLeft}
                         </span>
                         <span className="text-[clamp(3rem,5vw,5rem)] text-foreground/20 mx-14 select-none font-light italic">
                             &amp;
                         </span>
                         <span className="text-[clamp(6rem,12vw,14rem)] font-black text-foreground leading-[0.9] tracking-tighter select-none">
-                            App Dev
+                            {services.topRight}
                         </span>
                         <div className="ml-24 pr-32 flex flex-col gap-2">
                             <span className="text-base text-foreground/45 font-mono uppercase tracking-[0.2em]">Services</span>
                             <div className="h-px w-8 bg-foreground/20 mb-2" />
-                            <span className="text-xl text-foreground/70 font-bold uppercase tracking-tight">Frontend Development</span>
-                            <span className="text-xl text-foreground/70 font-bold uppercase tracking-tight">Backend Systems</span>
-                            <span className="text-xl text-foreground/70 font-bold uppercase tracking-tight">Responsive Design</span>
-                            <span className="text-xl text-foreground/70 font-bold uppercase tracking-tight">API Integration</span>
+                            {services.services.slice(0, 4).map((item) => (
+                                <span key={item} className="text-xl text-foreground/70 font-bold uppercase tracking-tight">{item}</span>
+                            ))}
                         </div>
                     </div>
 
                     <div ref={trackBottomRef} className="flex items-center whitespace-nowrap will-change-transform">
                         <span className="text-[clamp(6rem,12vw,14rem)] font-black text-foreground leading-[0.9] tracking-tighter select-none">
-                            UI
+                            {services.bottomLeft}
                         </span>
                         <span className="text-[clamp(3rem,5vw,5rem)] text-foreground/20 mx-14 select-none font-light italic">
                             &amp;
                         </span>
                         <span className="text-[clamp(6rem,12vw,14rem)] font-black text-foreground leading-[0.9] tracking-tighter select-none">
-                            Systems
+                            {services.bottomRight}
                         </span>
                         <div className="ml-24 pr-32 flex flex-col gap-2 text-right">
                             <span className="text-base text-foreground/45 font-mono uppercase tracking-[0.2em]">Focus</span>
                             <div className="ml-auto h-px w-8 bg-foreground/20 mb-2" />
-                            <span className="text-xl text-foreground/70 font-bold uppercase tracking-tight">Performance</span>
-                            <span className="text-xl text-foreground/70 font-bold uppercase tracking-tight">Accessibility</span>
-                            <span className="text-xl text-foreground/70 font-bold uppercase tracking-tight">Clean UI</span>
-                            <span className="text-xl text-foreground/70 font-bold uppercase tracking-tight">Great UX</span>
+                            {services.focus.slice(0, 4).map((item) => (
+                                <span key={item} className="text-xl text-foreground/70 font-bold uppercase tracking-tight">{item}</span>
+                            ))}
                         </div>
                     </div>
                 </div>
@@ -159,7 +160,7 @@ export function Marquee() {
                 <div className="space-y-2">
                     <div ref={mobileRow1Ref} className="whitespace-nowrap translate-x-12">
                         <span className="text-7xl font-black text-foreground uppercase leading-none tracking-tighter">
-                            Web Dev
+                            {services.topLeft}
                         </span>
                     </div>
                     <div className="flex items-center gap-4">
@@ -169,20 +170,14 @@ export function Marquee() {
                     </div>
                     <div ref={mobileRow2Ref} className="whitespace-nowrap -translate-x-12 flex justify-end">
                         <span className="text-7xl font-black text-foreground uppercase leading-none tracking-tighter">
-                            App Dev
+                            {services.topRight}
                         </span>
                     </div>
                 </div>
 
                 <div className="mobile-services-grid grid grid-cols-1 gap-4 pt-8">
                     <span className="text-[10px] text-foreground/45 font-mono uppercase tracking-[0.3em] mb-2">Expertise</span>
-                    {[
-                        'Frontend Development',
-                        'Backend Systems',
-                        'Responsive Design',
-                        'API Integration',
-                        'Database Architecture',
-                    ].map((service, i) => (
+                    {services.services.map((service, i) => (
                         <div key={i} className="mobile-service-item flex items-center gap-3">
                             <div className="w-1.5 h-1.5 rounded-full bg-foreground/25" />
                             <span className="text-lg text-foreground/60 font-medium tracking-tight whitespace-nowrap overflow-hidden text-ellipsis">

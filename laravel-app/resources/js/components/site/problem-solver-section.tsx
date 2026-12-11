@@ -2,7 +2,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
 import { Reveal } from '@/components/site/reveal';
 import { SplitHeading } from '@/components/site/split-heading';
-import { problemSolver, whatsappUrl } from '@/data/site';
+import { lines, useContent, whatsappHref } from '@/cms/content';
 import { trackEvent } from '@/lib/analytics';
 import { SITE_BASE } from '@/lib/utils';
 
@@ -11,6 +11,8 @@ const BUTTON =
     'btn-shine inline-flex min-h-11 items-center gap-2 rounded-full border px-5 py-3 font-mono text-[11px] uppercase tracking-[0.2em]';
 
 export function ProblemSolverSection() {
+    const { about, profile } = useContent();
+    const problemSolver = about.problem;
     return (
         <section id="problem-solver" className="border-t border-border px-4 py-16 sm:px-6 sm:py-20 md:px-10 md:py-24 lg:px-14 xl:px-20">
             <Reveal className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-16">
@@ -18,7 +20,7 @@ export function ProblemSolverSection() {
                     <span className={LABEL}>Problem solver</span>
                     <SplitHeading
                         as="h2"
-                        lines={problemSolver.headline}
+                        lines={lines(problemSolver.headline)}
                         className="mt-4 font-display text-[clamp(1.5rem,3.5vw,3.25rem)] font-black uppercase leading-[0.98] tracking-tight"
                     />
                 </div>
@@ -42,7 +44,7 @@ export function ProblemSolverSection() {
 
             <div className="mt-16">
                 <Reveal>
-                    <h3 className="text-xl font-black uppercase tracking-tight sm:text-2xl">Where technology can help</h3>
+                    <h3 className="text-xl font-black uppercase tracking-tight sm:text-2xl">{problemSolver.areasTitle}</h3>
                 </Reveal>
                 <div className="mt-6 border-b border-border">
                     {problemSolver.areas.map((area) => (
@@ -63,8 +65,8 @@ export function ProblemSolverSection() {
 
             <Reveal className="mt-12 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
                 <div>
-                    <p className="text-lg font-bold sm:text-xl">Have a challenge? Let&apos;s talk about it.</p>
-                    <p className="mt-1 text-sm text-foreground/70">Free consultation. Reply within 24 hours.</p>
+                    <p className="text-lg font-bold sm:text-xl">{problemSolver.ctaTitle}</p>
+                    <p className="mt-1 text-sm text-foreground/70">{problemSolver.ctaText}</p>
                 </div>
                 <div className="flex flex-wrap gap-3">
                     <a
@@ -76,7 +78,7 @@ export function ProblemSolverSection() {
                         <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
                     </a>
                     <a
-                        href={whatsappUrl}
+                        href={whatsappHref(profile.whatsapp)}
                         target="_blank"
                         rel="noopener"
                         onClick={() => trackEvent('contact_link_click', { channel: 'whatsapp' })}

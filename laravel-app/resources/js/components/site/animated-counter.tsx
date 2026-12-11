@@ -53,7 +53,7 @@ export function AnimatedCounter({ value, prefix = '', suffix = '', duration = 1.
         <span ref={ref} className={`counter-value ${className ?? ''}`}>
             {prefix}
             {/* Prerendered HTML shows the real number; the browser starts at 0 and counts up. */}
-            {typeof window === 'undefined' ? value : 0}
+            {typeof window === 'undefined' || window.__cmsSnapshot ? value : 0}
             {suffix}
         </span>
     );

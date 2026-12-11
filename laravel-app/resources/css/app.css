@@ -707,3 +707,13 @@ body.shoot-mode-active *::selection {
 .nav-link:hover::after {
     right: 0;
 }
+
+/* Admin: a plain reading font, and visible scrollbars */
+.admin {
+    --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    font-family: var(--font-sans);
+}
+
+.admin dialog::backdrop {
+    background: rgb(0 0 0 / 0.6);
+}

@@ -33,3 +33,5 @@ Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
 Route::permanentRedirect('/portfolio', '/projects');
 Route::permanentRedirect('/experience', '/resume#experience');
 Route::permanentRedirect('/skills', '/resume#skills');
+
+require __DIR__.'/admin.php';

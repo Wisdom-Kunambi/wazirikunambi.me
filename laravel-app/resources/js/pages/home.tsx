@@ -2,7 +2,6 @@ import { Link } from '@inertiajs/react';
 import { ArrowUpRight, Check, Copy, Mail } from 'lucide-react';
 import { LazyMotion, domAnimation } from 'motion/react';
 import { useState } from 'react';
-import { FaGithub, FaLinkedin, FaTwitter } from 'react-icons/fa';
 import { Achievements } from '@/components/site/achievements';
 import { ContactForm } from '@/components/site/contact-form';
 import { Highlights } from '@/components/site/highlights';
@@ -26,17 +25,22 @@ import {
     HeroTechChips,
 } from '@/components/site/hero-interactive';
 import { ProjectsScrollSection } from '@/components/site/projects-scroll-section';
-import { aboutParagraphs, socialLinks, techGroups, kiootech, problemSolver } from '@/data/site';
+import { lines, useContent } from '@/cms/content';
+import { Lines } from '@/components/site/lines';
+import { useSocialLinks } from '@/components/site/social-links';
 import { trackEvent } from '@/lib/analytics';
 import { SITE_BASE } from '@/lib/utils';
 import SiteLayout from '@/layouts/site-layout';
 
 export default function Home() {
+    const { profile, hero, home, skills } = useContent();
+    const socials = useSocialLinks();
+    const { show, about } = home;
     const [emailCopied, setEmailCopied] = useState(false);
 
     const copyEmail = (e: React.MouseEvent) => {
         e.preventDefault();
-        navigator.clipboard.writeText(socialLinks.email);
+        navigator.clipboard.writeText(profile.email);
         setEmailCopied(true);
         trackEvent('copy_email_click');
         setTimeout(() => setEmailCopied(false), 2000);
@@ -57,7 +61,7 @@ export default function Home() {
                 <div className="relative z-10 mx-auto h-full min-h-0 w-full max-w-[1920px] px-4 sm:px-6 md:px-10 lg:px-14 xl:px-20">
 
                     <h1 className="pt-4 font-mono text-[10px] font-normal uppercase leading-relaxed tracking-[0.24em] text-foreground/70 sm:text-xs">
-                        Waziri Kunambi — Software Engineer &amp; AI Engineer
+                        {profile.name} — {profile.role}
                     </h1>
 
                     {/* ── Mobile layout (< md) ── */}
@@ -67,8 +71,7 @@ export default function Home() {
                                 <div className="font-mono text-[10px] uppercase tracking-[0.28em] text-foreground/70">
                                     <div>01/</div>
                                     <div className="mt-2 text-foreground/55 tracking-[0.26em]">
-                                        From Dar es Salaam
-                                        <br />with Code
+                                        <Lines text={hero.intro} />
                                     </div>
                                 </div>
                             }
@@ -81,9 +84,7 @@ export default function Home() {
                                 data-shoot-granularity="char"
                                 className="font-black uppercase leading-[0.9] tracking-[-0.05em] text-[clamp(2.6rem,11vw,4.6rem)]"
                             >
-                                Software
-                                <br />
-                                Engineer
+                                <Lines text={hero.title} />
                             </div>
                         </HeroEnterBlock>
 
@@ -96,19 +97,17 @@ export default function Home() {
                                 Dar &amp; Code
                             </div>
                             <HeroInteractivePortrait frameClassName="w-full aspect-video">
-                                <Photo name="portrait" priority sizes="(min-width: 768px) 720px, 92vw" className="h-full w-full object-cover grayscale transition-[filter,transform] duration-500 group-hover:grayscale-0" />
+                                <Photo name="portrait" src={hero.portrait} priority sizes="(min-width: 768px) 720px, 92vw" className="h-full w-full object-cover grayscale transition-[filter,transform] duration-500 group-hover:grayscale-0" />
                             </HeroInteractivePortrait>
                         </HeroEnterBlock>
 
                         <HeroEnterBlock drift="right">
                             <div className="text-right">
                                 <p className="text-[11px] font-mono uppercase tracking-[0.22em] text-foreground/72">
-                                    Full-stack products, sharp interfaces
-                                    <br />&amp; AI features — built to perform.
+                                    <Lines text={hero.tagline} />
                                 </p>
                                 <div className="mt-2 text-[10px] font-mono uppercase tracking-[0.24em] text-foreground/55">
-                                    Available for projects &amp; full-time
-                                    <br />Based in Dar es Salaam, TZ
+                                    <Lines text={hero.availability} />
                                 </div>
                             </div>
                         </HeroEnterBlock>
@@ -119,15 +118,13 @@ export default function Home() {
                                 data-shoot-granularity="char"
                                 className="text-right font-black uppercase leading-[0.88] tracking-[-0.06em] text-[clamp(3.1rem,13vw,5.2rem)]"
                             >
-                                Waziri
-                                <br />
-                                Kunambi
+                                <Lines text={hero.name} />
                             </div>
                         </HeroEnterBlock>
 
                         <HeroEnterBlock>
                             <div className="text-right text-[10px] font-mono uppercase tracking-[0.26em] text-foreground/55">
-                                2026 Portfolio
+                                {hero.label}
                             </div>
                         </HeroEnterBlock>
 
@@ -138,9 +135,7 @@ export default function Home() {
                                 </div>
                                 <div className="col-span-10">
                                     <div className="text-[10px] font-mono uppercase tracking-[0.28em] text-foreground/70">
-                                        I&apos;m based in
-                                        <br />Dar es Salaam, TZ
-                                        <br />Front-End · Full-Stack · AI
+                                        <Lines text={hero.based} />
                                     </div>
                                 </div>
                             </div>
@@ -152,7 +147,7 @@ export default function Home() {
 
                         <HeroEnterBlock drift="right">
                             <div className="text-right text-[10px] font-mono uppercase tracking-[0.28em] text-foreground/55">
-                                Design &amp; code by Waziri
+                                {hero.credit}
                             </div>
                         </HeroEnterBlock>
                     </HeroMotionRoot>
@@ -167,8 +162,7 @@ export default function Home() {
                                     <div className="font-mono uppercase tracking-[0.28em] text-[10px] text-foreground/70 md:text-right">
                                         <div>01/</div>
                                         <div className="mt-2 text-foreground/55 tracking-[0.26em]">
-                                            From Dar es Salaam
-                                            <br />with Code
+                                            <Lines text={hero.intro} />
                                         </div>
                                     </div>
                                 </div>
@@ -180,9 +174,7 @@ export default function Home() {
                                     data-shoot-granularity="char"
                                     className="font-black uppercase leading-[0.88] tracking-[-0.04em] text-[clamp(2.8rem,6.6vw,6.6rem)]"
                                 >
-                                    Software
-                                    <br />
-                                    Engineer
+                                    <Lines text={hero.title} />
                                 </div>
                                 <div className="mt-4">
                                     <HeroTechChips />
@@ -195,12 +187,10 @@ export default function Home() {
                             <HeroEnterBlock className="col-span-12 md:col-span-5 md:order-2" drift="right">
                                 <div className="mb-8 max-w-[26rem] md:ml-auto md:text-right">
                                     <p className="text-[11px] font-mono uppercase tracking-[0.22em] text-foreground/72">
-                                        Full-stack products, sharp interfaces
-                                        <br />&amp; AI features built to perform.
+                                        <Lines text={hero.tagline} />
                                     </p>
                                     <div className="mt-3 text-[10px] font-mono uppercase tracking-[0.24em] text-foreground/55">
-                                        Available for projects &amp; full-time
-                                        <br />Based in Dar es Salaam, TZ
+                                        <Lines text={hero.availability} />
                                     </div>
                                 </div>
 
@@ -209,13 +199,11 @@ export default function Home() {
                                     data-shoot-granularity="char"
                                     className="font-black uppercase leading-[0.88] tracking-[-0.05em] text-[clamp(3.4rem,6.7vw,6.4rem)] md:text-right"
                                 >
-                                    Waziri
-                                    <br />
-                                    Kunambi
+                                    <Lines text={hero.name} />
                                 </div>
 
                                 <div className="mt-8 text-[10px] font-mono uppercase tracking-[0.26em] text-foreground/55 md:text-right">
-                                    2026 Portfolio
+                                    {hero.label}
                                 </div>
 
                                 <div className="mt-6 flex justify-end md:justify-end">
@@ -227,7 +215,7 @@ export default function Home() {
                                 <div className="md:flex md:justify-start">
                                     <div className="w-full max-w-[720px]">
                                         <HeroInteractivePortrait frameClassName="w-full aspect-[16/6]">
-                                            <Photo name="portrait" priority sizes="(min-width: 768px) 720px, 92vw" className="h-full w-full object-cover grayscale transition-[filter,transform] duration-500 group-hover:grayscale-0" />
+                                            <Photo name="portrait" src={hero.portrait} priority sizes="(min-width: 768px) 720px, 92vw" className="h-full w-full object-cover grayscale transition-[filter,transform] duration-500 group-hover:grayscale-0" />
                                         </HeroInteractivePortrait>
 
                                         <div className="mt-6 grid grid-cols-12 items-start gap-4">
@@ -236,15 +224,13 @@ export default function Home() {
                                             </div>
                                             <div className="col-span-10">
                                                 <div className="text-[10px] font-mono uppercase tracking-[0.28em] text-foreground/70">
-                                                    I&apos;m based in
-                                                    <br />Dar es Salaam, Tanzania
-                                                    <br />Front-End · Full-Stack · AI
+                                                    <Lines text={hero.based} />
                                                 </div>
                                             </div>
                                         </div>
 
                                         <div className="mt-10 text-left text-[10px] font-mono uppercase tracking-[0.28em] text-foreground/55">
-                                            Design &amp; code by Waziri
+                                            {hero.credit}
                                         </div>
                                     </div>
                                 </div>
@@ -257,10 +243,11 @@ export default function Home() {
             </LazyMotion>
 
             {/* ── Services marquee ─────────────────────────────────────────── */}
-            <Marquee />
+            {show.services && <Marquee />}
 
             {/* ── About ────────────────────────────────────────────────────── */}
-            <section className="px-4 py-16 sm:px-6 sm:py-20 md:px-10 md:py-24 lg:px-14 xl:px-20">
+            {show.about && (
+            <section id="about" className="px-4 py-16 sm:px-6 sm:py-20 md:px-10 md:py-24 lg:px-14 xl:px-20">
                 <div className="flex flex-col gap-10 lg:flex-row lg:justify-between lg:gap-20">
                     <Reveal className="w-full space-y-5 lg:w-5/12">
                         <div className="flex items-center gap-3">
@@ -269,22 +256,25 @@ export default function Home() {
                         </div>
                         <SplitHeading
                             as="h2"
-                            lines={['About', 'Waziri Kunambi']}
+                            lines={lines(about.heading)}
                             className="font-display text-[clamp(2rem,5vw,4rem)] font-black uppercase leading-[0.95] tracking-tight"
                         />
-                        <FramedPhoto name="profile" sizes="(min-width: 640px) 384px, 92vw" frameClassName="aspect-square max-w-sm" />
-                        <p className="max-w-lg text-sm leading-relaxed text-foreground/70 sm:text-base md:text-lg">{aboutParagraphs[0]}</p>
+                        <FramedPhoto name="profile" src={about.photo} sizes="(min-width: 640px) 384px, 92vw" frameClassName="aspect-square max-w-sm" />
+                        <p className="max-w-lg text-sm leading-relaxed text-foreground/70 sm:text-base md:text-lg">{about.lead}</p>
                         <div className="max-w-lg border-l-2 border-foreground pl-5">
-                            <p className="text-base font-bold sm:text-lg">{kiootech.tagline}</p>
-                            <p className="mt-2 text-sm leading-relaxed text-foreground/75 sm:text-base">{problemSolver.summary}</p>
+                            <p className="text-base font-bold sm:text-lg">{about.statementTitle}</p>
+                            <p className="mt-2 text-sm leading-relaxed text-foreground/75 sm:text-base">{about.statementText}</p>
                         </div>
-                        <p className="max-w-lg text-sm leading-relaxed text-foreground/55 sm:text-base">{aboutParagraphs[1]}</p>
-                        <p className="max-w-lg text-sm leading-relaxed text-foreground/55 sm:text-base">{aboutParagraphs[2]}</p>
+                        {about.paragraphs.map((paragraph) => (
+                            <p key={paragraph} className="max-w-lg text-sm leading-relaxed text-foreground/55 sm:text-base">
+                                {paragraph}
+                            </p>
+                        ))}
                         <a
                             href={`${SITE_BASE}about`}
                             className="btn-shine inline-flex items-center gap-2 rounded-full border border-border px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.24em] text-foreground/70 hover:border-foreground/40 hover:bg-muted hover:text-foreground"
                         >
-                            More about Waziri
+                            {about.button}
                         </a>
                     </Reveal>
 
@@ -293,7 +283,7 @@ export default function Home() {
                         delay={0.1}
                         className="pin-column flex w-full flex-col gap-8 lg:w-7/12 lg:gap-0 lg:divide-y lg:divide-border lg:self-start lg:border-y lg:border-border"
                     >
-                        {techGroups.map((group) => (
+                        {skills.groups.map((group) => (
                             <div key={group.title} className="grid grid-cols-1 items-start gap-4 min-[480px]:grid-cols-12 sm:items-center sm:gap-6 lg:flex-1 lg:py-5">
                                 <div className="min-[480px]:col-span-4">
                                     <div className="text-xl font-black uppercase leading-[1.05] tracking-tight text-foreground/45 sm:text-2xl md:text-3xl lg:text-2xl xl:text-3xl 2xl:text-4xl">
@@ -317,24 +307,25 @@ export default function Home() {
                     </Reveal>
                 </div>
             </section>
+            )}
 
             {/* ── By the numbers ───────────────────────────────────────────── */}
-            <Highlights />
+            {show.numbers && <Highlights />}
 
             {/* ── Featured Projects ────────────────────────────────────────── */}
-            <ProjectsScrollSection />
+            {show.projects && <ProjectsScrollSection />}
 
             {/* ── KiooTech ─────────────────────────────────────────────────── */}
-            <KiooTechSection />
+            {show.kiootech && <KiooTechSection />}
 
             {/* ── Skills velocity marquee ──────────────────────────────────── */}
-            <SkillsMarquee />
+            {show.skills && <SkillsMarquee />}
 
             {/* ── Achievements ─────────────────────────────────────────────── */}
-            <Achievements />
+            {show.achievements && <Achievements />}
 
             {/* ── Testimonials ─────────────────────────────────────────────── */}
-            <Testimonials />
+            {show.testimonials && <Testimonials />}
 
             {/* ── Contact ──────────────────────────────────────────────────── */}
             <section id="contact" className="relative overflow-hidden border-t border-border px-4 py-16 sm:px-6 sm:py-20 md:px-10 md:py-24 lg:px-14 xl:px-20">
@@ -346,30 +337,23 @@ export default function Home() {
                         <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-foreground/55 sm:text-xs">05 / Contact</span>
                         <SplitHeading
                             as="h2"
-                            lines={["Let's work", 'together']}
+                            lines={lines(home.contact.heading)}
                             className="mt-4 font-display text-[clamp(2.2rem,8vw,5rem)] font-black uppercase leading-[0.95] tracking-tight"
                         />
                         <p className="mt-6 max-w-md text-sm leading-relaxed text-foreground/65 sm:text-base">
-                            Have a product to build, a feature to ship, or an idea to discuss? Whether it&apos;s a full-stack web app, an AI integration,
-                            or a sharp front-end I&apos;m open to it. Send a message and I&apos;ll get back to you shortly.
+                            {home.contact.text}
                         </p>
 
                         <div className="mt-8 flex gap-3">
-                            <a href={socialLinks.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub"
-                                className="group flex h-11 w-11 items-center justify-center rounded-full border border-border bg-muted/30 transition-all duration-300 hover:border-transparent hover:bg-foreground">
-                                <FaGithub className="text-base text-foreground/60 transition-colors group-hover:text-background" />
-                            </a>
-                            <a href={socialLinks.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"
-                                className="group flex h-11 w-11 items-center justify-center rounded-full border border-border bg-muted/30 transition-all duration-300 hover:border-transparent hover:bg-foreground">
-                                <FaLinkedin className="text-base text-foreground/60 transition-colors group-hover:text-background" />
-                            </a>
-                            <a href={socialLinks.twitter} target="_blank" rel="noopener noreferrer" aria-label="X / Twitter"
-                                className="group flex h-11 w-11 items-center justify-center rounded-full border border-border bg-muted/30 transition-all duration-300 hover:border-transparent hover:bg-foreground">
-                                <FaTwitter className="text-base text-foreground/60 transition-colors group-hover:text-background" />
-                            </a>
+                            {socials.map(({ id, label, href, Icon }) => (
+                                <a key={id} href={href} target="_blank" rel="noopener noreferrer" aria-label={label}
+                                    className="group flex h-11 w-11 items-center justify-center rounded-full border border-border bg-muted/30 transition-all duration-300 hover:border-transparent hover:bg-foreground">
+                                    <Icon className="text-base text-foreground/60 transition-colors group-hover:text-background" />
+                                </a>
+                            ))}
                         </div>
 
-                        <a href={`mailto:${socialLinks.email}`}
+                        <a href={`mailto:${profile.email}`}
                             className="group mt-10 block border-t border-border pt-8 transition-colors duration-500 hover:border-foreground/40">
                             <div className="flex items-start justify-between">
                                 <Mail className="h-7 w-7 text-foreground/50 transition-colors duration-500 group-hover:text-foreground" />
@@ -377,8 +361,8 @@ export default function Home() {
                             </div>
                             <span className="mt-6 block font-mono text-[10px] uppercase tracking-[0.2em] text-foreground/45">Drop me a line</span>
                             <h3 className="mt-3 font-display text-2xl font-black uppercase leading-[0.95] tracking-tight sm:text-3xl">
-                                {socialLinks.email.split('@')[0]}
-                                <span className="block text-foreground/50">@{socialLinks.email.split('@')[1]}</span>
+                                {profile.email.split('@')[0]}
+                                <span className="block text-foreground/50">@{profile.email.split('@')[1]}</span>
                             </h3>
                             <button type="button" onClick={copyEmail}
                                 className="group/btn mt-6 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-foreground/55 transition-colors hover:text-foreground">

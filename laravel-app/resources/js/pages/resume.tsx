@@ -7,13 +7,16 @@ import { Reveal } from '@/components/site/reveal';
 import { SiteFooter } from '@/components/site/site-footer';
 import { SplitHeading } from '@/components/site/split-heading';
 import { TechIcon } from '@/components/site/tech-icon';
-import { awards, education, experience, languages, resumeContact, resumeIntro, skillGroups } from '@/data/resume';
+import { asset, telHref, useContent } from '@/cms/content';
 import SiteLayout from '@/layouts/site-layout';
 import { trackEvent } from '@/lib/analytics';
 
 gsap.registerPlugin(ScrollTrigger);
 
 export default function Resume() {
+    const { profile, resume, skills, achievements } = useContent();
+    const { experience, education } = resume;
+
     useEffect(() => {
         const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         if (prefersReducedMotion) return;
@@ -54,50 +57,50 @@ export default function Resume() {
                         <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-foreground/55 sm:text-xs">Resume</span>
                         <SplitHeading
                             as="h1"
-                            lines={['Waziri Kunambi']}
+                            lines={[profile.name]}
                             className="mt-4 font-display text-[clamp(2.4rem,9vw,5.5rem)] font-black uppercase leading-[0.92] tracking-tight"
                         />
-                        <p className="mt-4 max-w-xl text-sm leading-relaxed text-foreground/60 sm:text-base">{resumeIntro}</p>
+                        <p className="mt-4 max-w-xl text-sm leading-relaxed text-foreground/60 sm:text-base">{resume.intro}</p>
                     </div>
-                    {/* <MagneticLink
-                        href={resumeContact.downloadUrl}
+                    {resume.resumeFile && <MagneticLink
+                        href={asset(resume.resumeFile)}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="btn-shine inline-flex w-fit items-center gap-2 rounded-full border border-border px-4 py-2.5 text-[10px] font-mono uppercase tracking-[0.24em] text-foreground/70 hover:border-foreground/40 hover:bg-muted hover:text-foreground"
                     >
                         <Download className="h-3.5 w-3.5" />
                         <span>Download Resume</span>
-                    </MagneticLink> */}
+                    </MagneticLink>}
                 </Reveal>
 
                 <Reveal delay={0.05} className="mb-14 flex flex-wrap gap-x-6 gap-y-3 border-y border-border py-4 sm:mb-20">
                     <a
-                        href={`mailto:${resumeContact.email}`}
+                        href={`mailto:${profile.email}`}
                         className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-foreground/60 transition-colors hover:text-foreground sm:text-xs"
                     >
                         <Mail className="h-3.5 w-3.5" />
-                        <span>{resumeContact.email}</span>
+                        <span>{profile.email}</span>
                     </a>
                     <a
-                        href={`tel:${resumeContact.phone.replace(/\s+/g, '')}`}
+                        href={telHref(profile.phone)}
                         className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-foreground/60 transition-colors hover:text-foreground sm:text-xs"
                     >
                         <Phone className="h-3.5 w-3.5" />
-                        <span>{resumeContact.phone}</span>
+                        <span>{profile.phone}</span>
                     </a>
                     <span className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-foreground/60 sm:text-xs">
                         <MapPin className="h-3.5 w-3.5" />
-                        <span>{resumeContact.location}</span>
+                        <span>{profile.location}</span>
                     </span>
                     <a
-                        href={resumeContact.website.href}
+                        href={profile.website}
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={() => trackEvent('external_link_click', { label: 'resume_website' })}
                         className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-foreground/60 transition-colors hover:text-foreground sm:text-xs"
                     >
                         <Globe className="h-3.5 w-3.5" />
-                        <span>{resumeContact.website.label}</span>
+                        <span>{profile.website.replace(/^https?:\/\/|\/$/g, '')}</span>
                     </a>
                 </Reveal>
 
@@ -140,7 +143,7 @@ export default function Resume() {
                 </section>
 
                 {/* Education */}
-                {/* <section className="mb-16 sm:mb-24">
+                {resume.showEducation && education.length > 0 && <section className="mb-16 sm:mb-24">
                     <Reveal className="mb-8 flex items-center gap-3 sm:mb-12">
                         <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-foreground/55 sm:text-xs">02</span>
                         <SplitHeading
@@ -172,7 +175,7 @@ export default function Resume() {
                             </Reveal>
                         ))}
                     </div>
-                </section> */}
+                </section>}
 
                 {/* Skills */}
                 <section id="skills" className="scroll-mt-28 mb-16 sm:mb-24">
@@ -187,11 +190,11 @@ export default function Resume() {
                     </Reveal>
 
                     <Reveal className="grid grid-cols-1 gap-10 sm:grid-cols-2" as="div">
-                        {skillGroups.map((group) => (
+                        {skills.groups.map((group) => (
                             <div key={group.title}>
                                 <h3 className="mb-4 font-mono text-[10px] uppercase tracking-[0.3em] text-foreground/55">{group.title}</h3>
                                 <div className="flex flex-wrap gap-2">
-                                    {group.skills.map((skill) => (
+                                    {group.items.map((skill) => (
                                         <span
                                             key={skill.name}
                                             className="inline-flex items-center gap-2 rounded-full border border-border bg-muted/50 px-3 py-1.5 text-[10px] font-mono uppercase tracking-[0.2em] text-foreground/65 transition-colors hover:border-foreground/40 hover:bg-muted hover:text-foreground"
@@ -219,13 +222,13 @@ export default function Resume() {
                     </Reveal>
 
                     <Reveal as="ul" className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6">
-                        {awards.map((award) => (
+                        {achievements.items.map((award, i) => (
                             <li
-                                key={award}
+                                key={i}
                                 className="achievement-card flex items-start gap-3 rounded-sm border border-border bg-muted/30 p-4 transition-colors duration-300 hover:border-foreground/25 hover:bg-muted"
                             >
                                 <Award className="mt-0.5 h-5 w-5 shrink-0 text-foreground/55" />
-                                <span className="text-sm leading-relaxed text-foreground/70 sm:text-base">{award}</span>
+                                <span className="text-sm leading-relaxed text-foreground/70 sm:text-base">{award.provider ? `${award.provider} — ${award.title}` : award.title}</span>
                             </li>
                         ))}
                     </Reveal>
@@ -244,7 +247,7 @@ export default function Resume() {
                     </Reveal>
 
                     <Reveal className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6">
-                        {languages.map((language) => (
+                        {profile.languages.map((language) => (
                             <div
                                 key={language}
                                 className="flex items-center gap-3 rounded-sm border border-border bg-muted/30 p-4 transition-colors duration-300 hover:border-foreground/25 hover:bg-muted"

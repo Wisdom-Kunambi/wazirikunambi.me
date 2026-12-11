@@ -1,7 +1,7 @@
 import { ArrowUpRight } from 'lucide-react';
 import { Reveal } from '@/components/site/reveal';
 import { SplitHeading } from '@/components/site/split-heading';
-import { kiootech } from '@/data/site';
+import { useContent } from '@/cms/content';
 import { trackEvent } from '@/lib/analytics';
 
 const LABEL = 'font-mono text-[10px] uppercase tracking-[0.24em] text-foreground/60 sm:text-xs';
@@ -12,6 +12,7 @@ interface KiooTechSectionProps {
 }
 
 export function KiooTechSection({ detailed = false }: KiooTechSectionProps) {
+    const { kiootech } = useContent();
     return (
         <section id="kiootech" className="border-t border-border px-4 py-16 sm:px-6 sm:py-20 md:px-10 md:py-24 lg:px-14 xl:px-20">
             <Reveal className="grid gap-8 lg:grid-cols-12 lg:gap-16">

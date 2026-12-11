@@ -1,24 +1,13 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useEffect, useRef } from 'react';
+import { useContent } from '@/cms/content';
 import { AnimatedCounter } from './animated-counter';
 
 gsap.registerPlugin(ScrollTrigger);
 
-interface Stat {
-    value: number;
-    suffix?: string;
-    label: string;
-}
-
-const stats: Stat[] = [
-    { value: 4, suffix: '+', label: 'Years of experience' },
-    { value: 50, suffix: '+', label: 'Projects delivered' },
-    { value: 30, suffix: '+', label: 'Technologies used' },
-    { value: 10, suffix: '+', label: 'Certifications earned' },
-];
-
 export function Highlights() {
+    const { heading, items: stats } = useContent().numbers;
     const sectionRef = useRef<HTMLElement>(null);
 
     useEffect(() => {
@@ -51,9 +40,9 @@ export function Highlights() {
     }, []);
 
     return (
-        <section ref={sectionRef} className="border-t border-border px-4 py-16 sm:px-6 sm:py-20 md:px-10 md:py-24 lg:px-14 xl:px-20">
+        <section ref={sectionRef} id="numbers" className="border-t border-border px-4 py-16 sm:px-6 sm:py-20 md:px-10 md:py-24 lg:px-14 xl:px-20">
             <div className="stagger-item mb-10 flex items-center gap-3 sm:mb-14">
-                <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-foreground/55 sm:text-xs">By the numbers</span>
+                <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-foreground/55 sm:text-xs">{heading}</span>
                 <div className="h-px flex-1 bg-border" />
             </div>
 

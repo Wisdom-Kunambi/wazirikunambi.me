@@ -1,3 +1,4 @@
+import { asset } from '@/cms/content';
 import { SITE_BASE } from '@/lib/utils';
 
 const DIR = `${SITE_BASE}assets/img/waziri/`;
@@ -42,22 +43,34 @@ const PHOTOS = {
 } as const;
 
 interface PhotoProps {
-    name: keyof typeof PHOTOS;
+    /** Built-in photo, optimized in several sizes. */
+    name?: keyof typeof PHOTOS;
+    /** Photo chosen in the admin; used instead of the built-in one. */
+    src?: string;
+    alt?: string;
     sizes: string;
     className?: string;
     /** Above the fold: load immediately instead of lazily. */
     priority?: boolean;
 }
 
-export function Photo({ name, sizes, className, priority = false }: PhotoProps) {
-    const photo = PHOTOS[name];
+export function Photo({ name, src, alt, sizes, className, priority = false }: PhotoProps) {
+    // A built-in photo picked by its address still gets its optimized sizes.
+    const builtIn = src ? Object.values(PHOTOS).find((p) => src === `/assets/img/waziri/${p.file}.jpg`) : name && PHOTOS[name];
+
+    if (!builtIn) {
+        return src ? (
+            <img src={asset(src)} alt={alt ?? ''} loading={priority ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : undefined} decoding="async" className={className} />
+        ) : null;
+    }
+    const photo = builtIn;
 
     return (
         <picture>
             <source type="image/webp" srcSet={photo.widths.map((w) => `${DIR}${photo.file}-${w}.webp ${w}w`).join(', ')} sizes={sizes} />
             <img
                 src={`${DIR}${photo.file}.jpg`}
-                alt={photo.alt}
+                alt={alt || photo.alt}
                 width={photo.width}
                 height={photo.height}
                 loading={priority ? 'eager' : 'lazy'}

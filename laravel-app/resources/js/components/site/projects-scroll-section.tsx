@@ -2,12 +2,15 @@ import { Link } from '@inertiajs/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { memo, useCallback, useEffect, useMemo, useRef, useState, type RefObject } from 'react';
-import { featuredProjects, type Project } from '@/data/projects';
+import { asset, useContent, type Content } from '@/cms/content';
+import { Lines } from './lines';
 import { trackEvent } from '@/lib/analytics';
 
 if (typeof window !== 'undefined') {
     gsap.registerPlugin(ScrollTrigger);
 }
+
+type Project = Content['projects']['items'][number];
 
 const DESKTOP_MQ = '(min-width: 1024px)';
 
@@ -86,7 +89,7 @@ const DesktopGallery = memo(function DesktopGallery({ viewportRef, trackRef, pro
                                 tabIndex={-1}
                             >
                                 <img
-                                    src={p.image}
+                                    src={asset(p.image)}
                                     alt={p.title}
                                     loading={idx === 0 ? 'eager' : 'lazy'}
                                     decoding="async"
@@ -163,7 +166,10 @@ const DesktopGallery = memo(function DesktopGallery({ viewportRef, trackRef, pro
 });
 
 export function ProjectsScrollSection() {
-    const projects = useMemo(() => [...featuredProjects].sort(() => Math.random() - 0.5), []);
+    const content = useContent();
+    const { heading, text } = content.home.projects;
+    const items = content.projects.items;
+    const projects = useMemo(() => items.filter((p) => p.onHome).sort(() => Math.random() - 0.5), [items]);
     const count = projects.length;
 
     const sectionRef = useRef<HTMLElement>(null);
@@ -257,6 +263,8 @@ export function ProjectsScrollSection() {
         };
     }, [count]);
 
+    if (count === 0) return null;
+
     return (
         <section
             ref={sectionRef}
@@ -273,10 +281,10 @@ export function ProjectsScrollSection() {
                         02 / Selected Work
                     </span>
                     <h2 className="text-3xl font-black uppercase leading-[0.95] tracking-tighter text-foreground sm:text-4xl md:text-5xl">
-                        Featured Work
+                        {heading.replace(/\n/g, ' ')}
                     </h2>
                     <p className="mt-5 max-w-2xl text-sm leading-relaxed text-foreground/55 sm:text-base md:text-lg">
-                        I build websites where every scroll, every transition, and every interaction feels intentional.
+                        {text}
                     </p>
 
                     <div className="mt-12 flex flex-col gap-14 sm:mt-14 sm:gap-16">
@@ -291,7 +299,7 @@ export function ProjectsScrollSection() {
                                 >
                                     <div className="relative aspect-[16/10] w-full overflow-hidden rounded-sm border border-border bg-muted">
                                         <img
-                                            src={project.image}
+                                            src={asset(project.image)}
                                             alt={project.title}
                                             loading={index === 0 ? 'eager' : 'lazy'}
                                             decoding="async"
@@ -329,10 +337,10 @@ export function ProjectsScrollSection() {
                             Selected Projects
                         </span>
                         <h2 className="text-3xl font-black uppercase leading-[0.95] tracking-tighter text-foreground lg:text-4xl xl:text-5xl 2xl:text-6xl">
-                            Featured<br />Work
+                            <Lines text={heading} />
                         </h2>
                         <p className="mt-5 text-sm leading-relaxed text-foreground/55 xl:text-base">
-                            I build websites where every scroll, every transition, and every interaction feels intentional.
+                            {text}
                         </p>
 
                         {/* Thumbnail nav */}
@@ -352,7 +360,7 @@ export function ProjectsScrollSection() {
                                             style={{ transform: isActive ? 'scale(1)' : 'scale(0.78)', opacity: isActive ? 1 : 0.6 }}
                                         >
                                             <img
-                                                src={project.image}
+                                                src={asset(project.image)}
                                                 alt=""
                                                 loading="eager"
                                                 decoding="async"

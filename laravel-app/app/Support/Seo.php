@@ -2,11 +2,14 @@
 
 namespace App\Support;
 
+use Illuminate\Support\Facades\File;
+
 class Seo
 {
     public static function url(string $path = '/'): string
     {
-        return rtrim(config('seo.url'), '/').'/'.ltrim($path, '/');
+        // Uploaded images may live on another site.
+        return str_starts_with($path, 'https://') ? $path : rtrim(config('seo.url'), '/').'/'.ltrim($path, '/');
     }
 
     /**
@@ -111,13 +114,38 @@ class Seo
     }
 
     /**
-     * HTML rendered from the React pages at build time (npm run build).
-     * React replaces it on load; crawlers that don't run JavaScript read it.
+     * HTML of a page for crawlers that don't run JavaScript; React replaces it on load.
+     * Built by `npm run build` from the default content, or by the admin's browser
+     * after publishing. Never returns HTML that is out of step with the content.
      */
     public static function prerendered(string $component): string
     {
-        $file = resource_path('prerendered/'.basename($component).'.html');
+        if (! isset(config('seo.pages')[$component])) {
+            return '';
+        }
 
-        return is_file($file) ? file_get_contents($file) : '';
+        $file = Content::isDefault()
+            ? resource_path("prerendered/$component.html")
+            : (self::snapshotStale() ? '' : Content::path("snapshot/$component.html"));
+
+        return $file !== '' && is_file($file) ? (string) file_get_contents($file) : '';
+    }
+
+    public static function snapshotStale(): bool
+    {
+        $file = Content::path('snapshot/version');
+
+        return ! Content::isDefault() && (! is_file($file) || trim((string) file_get_contents($file)) !== Content::version());
+    }
+
+    /** @param array<string, string> $pages HTML keyed by page component. */
+    public static function storeSnapshot(string $version, array $pages): void
+    {
+        File::ensureDirectoryExists(Content::path('snapshot'));
+        File::delete(Content::path('snapshot/version'));
+        foreach ($pages as $component => $html) {
+            File::put(Content::path("snapshot/$component.html"), $html);
+        }
+        File::put(Content::path('snapshot/version'), $version);
     }
 }

@@ -2,6 +2,7 @@ import { Link } from '@inertiajs/react';
 import { ArrowDownRight } from 'lucide-react';
 import { m, type Variants } from 'motion/react';
 import * as React from 'react';
+import { useContent } from '@/cms/content';
 import { trackEvent } from '@/lib/analytics';
 
 export const HERO_MOTION_ORIGIN: React.CSSProperties = { transformOrigin: 'center' };
@@ -113,23 +114,17 @@ export function HeroInteractivePortrait({ children, frameClassName }: { children
     );
 }
 
-const STACK_CHIPS = [
-    { label: 'React', href: '/resume' },
-    { label: 'JavaScript', href: '/resume' },
-    { label: 'Next.js', href: '/resume' },
-    { label: 'Laravel', href: '/resume' },
-] as const;
-
 export function HeroTechChips() {
+    const { chips } = useContent().hero;
     return (
         <div className="flex flex-wrap gap-2" data-shoot-ui="1">
-            {STACK_CHIPS.map((item) => (
+            {chips.map((label) => (
                 <Link
-                    key={item.label}
-                    href={item.href}
+                    key={label}
+                    href="/resume"
                     className="inline-flex items-center rounded-full border border-border bg-muted/50 px-3 py-1.5 text-[9px] font-mono uppercase tracking-[0.22em] text-foreground/65 transition-[border-color,background-color,transform,box-shadow] duration-200 hover:border-foreground/35 hover:bg-muted hover:text-foreground/85 active:scale-[0.97]"
                 >
-                    {item.label}
+                    {label}
                 </Link>
             ))}
         </div>
@@ -137,13 +132,15 @@ export function HeroTechChips() {
 }
 
 export function HeroAvailability() {
+    const { badge } = useContent().hero;
+    if (!badge) return null;
     return (
         <div data-shoot-ui="1" className="inline-flex max-w-44 items-center gap-2 rounded-full border border-border bg-muted/60 px-2.5 py-1 sm:max-w-none">
             <span className="relative flex h-2 w-2 shrink-0">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500/35" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-600/90" />
             </span>
-            <span className="text-[9px] font-mono uppercase leading-tight tracking-[0.18em] text-foreground/58">Open for work</span>
+            <span className="text-[9px] font-mono uppercase leading-tight tracking-[0.18em] text-foreground/58">{badge}</span>
         </div>
     );
 }

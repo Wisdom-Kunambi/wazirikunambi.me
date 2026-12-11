@@ -1,0 +1,882 @@
+{
+    "profile": {
+        "name": "Waziri Kunambi",
+        "role": "Software Engineer & AI Engineer",
+        "company": "Founder & CTO, KiooTech",
+        "location": "Dar es Salaam, Tanzania",
+        "email": "kunambiwaziri1@gmail.com",
+        "phone": "+255 714 085 736",
+        "whatsapp": "+255714085736",
+        "languages": [
+            "English",
+            "Swahili"
+        ],
+        "github": "https://github.com/Wisdom-Kunambi",
+        "linkedin": "https://www.linkedin.com/in/waziri-kunambi",
+        "instagram": "https://www.instagram.com/coding_wisdom/",
+        "twitter": "https://twitter.com/KunambiWaziri",
+        "website": "https://wazirikunambi.me/"
+    },
+    "hero": {
+        "portrait": "",
+        "title": "Software\nEngineer",
+        "name": "Waziri\nKunambi",
+        "badge": "Open for work",
+        "intro": "From Dar es Salaam\nwith Code",
+        "tagline": "Full-stack products, sharp interfaces\n& AI features built to perform.",
+        "availability": "Available for projects & full-time\nBased in Dar es Salaam, TZ",
+        "based": "I'm based in\nDar es Salaam, Tanzania\nFront-End · Full-Stack · AI",
+        "chips": [
+            "React",
+            "JavaScript",
+            "Next.js",
+            "Laravel"
+        ],
+        "label": "2026 Portfolio",
+        "credit": "Design & code by Waziri"
+    },
+    "home": {
+        "show": {
+            "services": true,
+            "about": true,
+            "numbers": true,
+            "projects": true,
+            "kiootech": true,
+            "skills": true,
+            "achievements": true,
+            "testimonials": true
+        },
+        "about": {
+            "photo": "",
+            "heading": "About\nWaziri Kunambi",
+            "lead": "I'm Waziri Kunambi, a Software Engineer and AI Engineer based in Dar es Salaam, Tanzania, with 4+ years of experience building full-stack web applications, pixel-perfect frontends, and AI-powered products specializing in JavaScript, React, Next.js, PHP, and Laravel.",
+            "statementTitle": "Reflecting Challenges. Engineering Solutions.",
+            "statementText": "I am a problem solver first. I listen to the challenges people face in business, society, and the environment, then engineer modern technology that solves them.",
+            "paragraphs": [
+                "From intelligent API integrations to performant user interfaces, I turn complex requirements into clean, fast products collaborating with designers, developers, and stakeholders from kickoff to launch.",
+                "Outside of code, I follow football, read, play video games, watch films, and shoot photography all of which keep me curious and balanced."
+            ],
+            "button": "More about Waziri"
+        },
+        "projects": {
+            "heading": "Featured\nWork",
+            "text": "I build websites where every scroll, every transition, and every interaction feels intentional."
+        },
+        "contact": {
+            "heading": "Let's work\ntogether",
+            "text": "Have a product to build, a feature to ship, or an idea to discuss? Whether it's a full-stack web app, an AI integration, or a sharp front-end I'm open to it. Send a message and I'll get back to you shortly."
+        }
+    },
+    "services": {
+        "topLeft": "Web Dev",
+        "topRight": "App Dev",
+        "services": [
+            "Frontend Development",
+            "Backend Systems",
+            "Responsive Design",
+            "API Integration",
+            "Database Architecture"
+        ],
+        "bottomLeft": "UI",
+        "bottomRight": "Systems",
+        "focus": [
+            "Performance",
+            "Accessibility",
+            "Clean UI",
+            "Great UX"
+        ]
+    },
+    "skills": {
+        "groups": [
+            {
+                "title": "Frontend",
+                "items": [
+                    {
+                        "name": "JavaScript",
+                        "icon": "FaJsSquare"
+                    },
+                    {
+                        "name": "React",
+                        "icon": "FaReact"
+                    },
+                    {
+                        "name": "Next.js",
+                        "icon": "SiNextdotjs"
+                    },
+                    {
+                        "name": "HTML5",
+                        "icon": "FaHtml5"
+                    },
+                    {
+                        "name": "CSS3",
+                        "icon": "FaCss3Alt"
+                    },
+                    {
+                        "name": "Tailwind CSS",
+                        "icon": "SiTailwindcss"
+                    },
+                    {
+                        "name": "Bootstrap",
+                        "icon": "FaBootstrap"
+                    }
+                ]
+            },
+            {
+                "title": "Backend",
+                "items": [
+                    {
+                        "name": "Laravel",
+                        "icon": "SiLaravel"
+                    },
+                    {
+                        "name": "PHP",
+                        "icon": "SiPhp"
+                    },
+                    {
+                        "name": "Java",
+                        "icon": "FaJava"
+                    },
+                    {
+                        "name": "Spring Boot",
+                        "icon": "SiSpringboot"
+                    },
+                    {
+                        "name": "Node.js",
+                        "icon": "FaNodeJs"
+                    },
+                    {
+                        "name": "Python",
+                        "icon": "FaPython"
+                    }
+                ]
+            },
+            {
+                "title": "Mobile",
+                "items": [
+                    {
+                        "name": "Flutter",
+                        "icon": "SiFlutter"
+                    }
+                ]
+            },
+            {
+                "title": "Database",
+                "items": [
+                    {
+                        "name": "MySQL",
+                        "icon": "SiMysql"
+                    },
+                    {
+                        "name": "Firebase",
+                        "icon": "SiFirebase"
+                    }
+                ]
+            },
+            {
+                "title": "Tools",
+                "items": [
+                    {
+                        "name": "Git",
+                        "icon": "FaGitAlt"
+                    },
+                    {
+                        "name": "Docker",
+                        "icon": "FaDocker"
+                    },
+                    {
+                        "name": "Linux",
+                        "icon": "FaLinux"
+                    },
+                    {
+                        "name": "Figma",
+                        "icon": "FaFigma"
+                    },
+                    {
+                        "name": "NPM",
+                        "icon": "FaNpm"
+                    },
+                    {
+                        "name": "VS Code",
+                        "icon": "FaCode"
+                    },
+                    {
+                        "name": "Postman",
+                        "icon": "SiPostman"
+                    },
+                    {
+                        "name": "GitHub",
+                        "icon": "FaGithub"
+                    },
+                    {
+                        "name": "Bitbucket",
+                        "icon": "SiBitbucket"
+                    }
+                ]
+            }
+        ],
+        "marquee": [
+            "React",
+            "Next.js",
+            "TypeScript",
+            "JavaScript",
+            "Node.js",
+            "Express.js",
+            "Python",
+            "PostgreSQL",
+            "MongoDB",
+            "Tailwind CSS",
+            "GSAP",
+            "Three.js",
+            "Git",
+            "Docker",
+            "AWS",
+            "GraphQL",
+            "Redis",
+            "HTML5",
+            "CSS3",
+            "Laravel",
+            "PHP",
+            "Spring Boot",
+            "Flutter",
+            "MySQL"
+        ]
+    },
+    "numbers": {
+        "heading": "By the numbers",
+        "items": [
+            {
+                "value": 4,
+                "suffix": "+",
+                "label": "Years of experience"
+            },
+            {
+                "value": 50,
+                "suffix": "+",
+                "label": "Projects delivered"
+            },
+            {
+                "value": 30,
+                "suffix": "+",
+                "label": "Technologies used"
+            },
+            {
+                "value": 10,
+                "suffix": "+",
+                "label": "Certifications earned"
+            }
+        ]
+    },
+    "achievements": {
+        "heading": "Recognition\n& Milestones",
+        "items": [
+            {
+                "provider": "Udemy",
+                "title": "The Complete Full-Stack Web Development Bootcamp"
+            },
+            {
+                "provider": "Coursera",
+                "title": "Meta Programming with JavaScript"
+            },
+            {
+                "provider": "Coursera",
+                "title": "Meta Introduction to Mobile Development"
+            },
+            {
+                "provider": "Cisco",
+                "title": "University of Dodoma Cisco Networking Academy Cybersecurity"
+            },
+            {
+                "provider": "University of Dar es Salaam",
+                "title": "Graduates Entrepreneurship Program (GEP)"
+            },
+            {
+                "provider": "Smart Lab",
+                "title": "Modern Software Architecture & Software Development Lifecycle (SDLC)"
+            }
+        ]
+    },
+    "testimonials": {
+        "heading": "What People\nSay",
+        "items": [
+            {
+                "name": "Ally Kashmiry",
+                "company": "Ally Kashmiry Portfolio",
+                "quote": "Waziri built my personal portfolio from scratch. His attention to detail, clean code, and ability to translate designs into fast, responsive interfaces exceeded my expectations.",
+                "icon": "person",
+                "rating": 5
+            },
+            {
+                "name": "Smart Africa Group",
+                "company": "SAG",
+                "quote": "We needed a modern corporate web presence and Waziri delivered exactly that. The site is clean, professional, and perfectly represents our brand across all devices.",
+                "icon": "building",
+                "rating": 5
+            },
+            {
+                "name": "SmartDarasa Team",
+                "company": "SmartDarasa",
+                "quote": "Waziri helped integrate AI and 3D visualizations into our EdTech platform. His technical skills and ability to work with complex APIs are outstanding.",
+                "icon": "book",
+                "rating": 5
+            },
+            {
+                "name": "Hill Group",
+                "company": "Hill Group Outlet",
+                "quote": "Our retail outlet needed a responsive, easy-to-navigate storefront. Waziri built it quickly and cleanly the whole team was impressed with the final product.",
+                "icon": "shop",
+                "rating": 5
+            }
+        ]
+    },
+    "projects": {
+        "heading": "Projects by\nWaziri Kunambi",
+        "intro": "A selection of platforms and applications I've helped design, build, and ship spanning front-end interfaces, full-stack web apps, and personal builds.",
+        "footnote": "Always open to new ideas and collaborations — let's build something together.",
+        "items": [
+            {
+                "title": "Elev8Afriq",
+                "slug": "elev8afriq",
+                "description": "Corporate website for Elev8Afriq, a purpose-driven African creative and marketing agency, presenting their brand strategy, creative direction, and commercial intelligence services across the continent.",
+                "image": "/assets/img/projects/elev8afriq.svg",
+                "url": "https://www.elev8afriq.com/",
+                "year": "2026",
+                "tags": [
+                    "Laravel",
+                    "Inertia.js",
+                    "React",
+                    "Tailwind CSS"
+                ],
+                "onHome": false,
+                "featured": false,
+                "status": "soon",
+                "sourceUrl": ""
+            },
+            {
+                "title": "SmartDarasa Portal",
+                "slug": "smartdarasa",
+                "description": "An EdTech platform using 2D/3D, AI, AR & VR visualizations to bring science concepts to life — helping bridge the gap between classroom theory and hands-on STEM learning.",
+                "image": "/assets/img/projects/smartdarasa.svg",
+                "url": "https://learn.smartdarasa.com/",
+                "year": "2024",
+                "tags": [
+                    "React",
+                    "JavaScript",
+                    "AI Integration",
+                    "AR/VR"
+                ],
+                "onHome": true,
+                "featured": true,
+                "status": "live",
+                "sourceUrl": ""
+            },
+            {
+                "title": "Smart Africa Group (SAG)",
+                "slug": "smart-africa-group",
+                "description": "Corporate web application for Smart Africa Group, presenting the company's portfolio of brands, services, and group-wide initiatives in a clean, modern interface.",
+                "image": "/assets/img/projects/smart-africa-group.svg",
+                "url": "https://www.smartafrica.group/",
+                "year": "2025",
+                "tags": [
+                    "React",
+                    "Next.js",
+                    "Tailwind CSS"
+                ],
+                "onHome": true,
+                "featured": true,
+                "status": "live",
+                "sourceUrl": ""
+            },
+            {
+                "title": "Hill Group Platform",
+                "slug": "hill-group",
+                "description": "Retail outlet platform for Hill Group, delivering a responsive storefront experience for browsing products and services.",
+                "image": "/assets/img/projects/hill-group.svg",
+                "url": "https://outlet.hillgroup.co.tz/",
+                "year": "2025",
+                "tags": [
+                    "React",
+                    "JavaScript",
+                    "Tailwind CSS"
+                ],
+                "onHome": false,
+                "featured": false,
+                "status": "locked",
+                "sourceUrl": ""
+            },
+            {
+                "title": "NineColors Platform",
+                "slug": "ninecolors",
+                "description": "Creative studio website for NineColors, presenting branding, design, and digital services with a bold visual identity.",
+                "image": "/assets/img/projects/ninecolors.svg",
+                "url": "https://ninecolors.co.tz/",
+                "year": "2025",
+                "tags": [
+                    "React",
+                    "JavaScript",
+                    "UI/UX"
+                ],
+                "onHome": false,
+                "featured": false,
+                "status": "live",
+                "sourceUrl": ""
+            },
+            {
+                "title": "Smart Raffle Tool",
+                "slug": "smart-raffle",
+                "description": "A digital raffle and giveaway management tool that lets organizations run, track, and draw winners for promotional campaigns online.",
+                "image": "/assets/img/projects/smart-raffle.svg",
+                "url": "https://smartraffletool.smartnology.co.tz/",
+                "year": "2025",
+                "tags": [
+                    "React",
+                    "JavaScript",
+                    "API Integration"
+                ],
+                "onHome": false,
+                "featured": false,
+                "status": "live",
+                "sourceUrl": ""
+            },
+            {
+                "title": "Smart Studio",
+                "slug": "smart-studio",
+                "description": "Creative production studio website highlighting media, design, and content services with an interactive, media-rich layout.",
+                "image": "/assets/img/projects/smart-studio.svg",
+                "url": "https://smartstudio.co.tz/",
+                "year": "2025",
+                "tags": [
+                    "React",
+                    "JavaScript",
+                    "Tailwind CSS"
+                ],
+                "onHome": false,
+                "featured": false,
+                "status": "live",
+                "sourceUrl": ""
+            },
+            {
+                "title": "Smart Lab",
+                "slug": "smart-lab",
+                "description": "Web platform for SmartLab, presenting the company's research, innovation, and technology lab services to clients and partners.",
+                "image": "/assets/img/projects/smart-lab.svg",
+                "url": "https://www.smartlab.co.tz/",
+                "year": "2024",
+                "tags": [
+                    "React",
+                    "JavaScript",
+                    "REST APIs"
+                ],
+                "onHome": false,
+                "featured": false,
+                "status": "live",
+                "sourceUrl": ""
+            },
+            {
+                "title": "Smart Nology",
+                "slug": "smartnology",
+                "description": "Corporate website for SmartNology, showcasing the company's software products, services, and technology solutions.",
+                "image": "/assets/img/projects/smartnology.svg",
+                "url": "https://smartnology.co.tz/",
+                "year": "2024",
+                "tags": [
+                    "React",
+                    "Next.js",
+                    "Tailwind CSS"
+                ],
+                "onHome": false,
+                "featured": false,
+                "status": "live",
+                "sourceUrl": ""
+            },
+            {
+                "title": "Ally Kashmiry Portfolio",
+                "slug": "ally-kashmiry",
+                "description": "A personal portfolio website built for Ally Kashmiry to showcase professional work, services, and contact information.",
+                "image": "/assets/img/projects/ally-kashmiry.svg",
+                "url": "https://allykashmiry.com/",
+                "year": "2026",
+                "tags": [
+                    "React",
+                    "JavaScript",
+                    "UI/UX"
+                ],
+                "onHome": true,
+                "featured": false,
+                "status": "live",
+                "sourceUrl": ""
+            },
+            {
+                "title": "East Africa PR Week",
+                "slug": "pr-week",
+                "description": "Event website for East Africa PR Week, providing schedules, speaker profiles, and registration for the regional PR industry conference.",
+                "image": "/assets/img/projects/pr-week.svg",
+                "url": "https://prweek.prst.or.tz/",
+                "year": "2025",
+                "tags": [
+                    "React",
+                    "JavaScript",
+                    "Tailwind CSS"
+                ],
+                "onHome": false,
+                "featured": false,
+                "status": "live",
+                "sourceUrl": ""
+            },
+            {
+                "title": "Tanzania Digital Market Summit",
+                "slug": "tdms",
+                "description": "Event platform for the Tanzania Digital Market Summit, featuring agenda details, speaker profiles, and attendee registration.",
+                "image": "/assets/img/projects/tdms.svg",
+                "url": "https://www.tdms.co.tz/",
+                "year": "2025",
+                "tags": [
+                    "React",
+                    "JavaScript",
+                    "REST APIs"
+                ],
+                "onHome": false,
+                "featured": false,
+                "status": "live",
+                "sourceUrl": ""
+            },
+            {
+                "title": "Zaba Company",
+                "slug": "zaba",
+                "description": "Corporate website for Zaba Company, presenting the brand's services and offerings with a clean, professional layout.",
+                "image": "/assets/img/projects/zaba.svg",
+                "url": "https://www.zaba.co.tz/",
+                "year": "2024",
+                "tags": [
+                    "React",
+                    "JavaScript",
+                    "Tailwind CSS"
+                ],
+                "onHome": false,
+                "featured": false,
+                "status": "live",
+                "sourceUrl": ""
+            },
+            {
+                "title": "JRCL Global",
+                "slug": "jrcl-global",
+                "description": "Corporate website for JRCL Global, presenting the company's brand, services, and offerings with a clean, professional layout.",
+                "image": "/assets/img/projects/jrcl-global.svg",
+                "url": "https://jrclglobal.com/",
+                "year": "2025",
+                "tags": [
+                    "React",
+                    "JavaScript",
+                    "Tailwind CSS"
+                ],
+                "onHome": false,
+                "featured": false,
+                "status": "locked",
+                "sourceUrl": ""
+            },
+            {
+                "title": "JRCL Global Portal",
+                "slug": "jrcl-global-portal",
+                "description": "Client portal for JRCL Global, letting clients securely log in to manage their account and services.",
+                "image": "/assets/img/projects/jrcl-global-portal.svg",
+                "url": "https://app.jrclglobal.com/auth/login",
+                "year": "2025",
+                "tags": [
+                    "React",
+                    "JavaScript",
+                    "REST APIs"
+                ],
+                "onHome": false,
+                "featured": false,
+                "status": "locked",
+                "sourceUrl": ""
+            },
+            {
+                "title": "Sokolink",
+                "slug": "sokolink",
+                "description": "E-commerce marketplace platform enabling buyers and sellers to connect, list products, and manage online transactions.",
+                "image": "/assets/img/projects/sokolink.svg",
+                "url": "https://sokolink.shop/login",
+                "year": "2025",
+                "tags": [
+                    "React",
+                    "JavaScript",
+                    "E-Commerce"
+                ],
+                "onHome": false,
+                "featured": false,
+                "status": "locked",
+                "sourceUrl": ""
+            },
+            {
+                "title": "Property",
+                "slug": "property",
+                "description": "A responsive real estate web application for finding residential and rental properties, built with React.js.",
+                "image": "/assets/img/projects/property.svg",
+                "url": "https://property-6wn.pages.dev/",
+                "year": "2023",
+                "tags": [
+                    "React",
+                    "JavaScript",
+                    "REST APIs"
+                ],
+                "onHome": false,
+                "featured": true,
+                "status": "live",
+                "sourceUrl": ""
+            },
+            {
+                "title": "wazirikunambi.me",
+                "slug": "portfolio",
+                "description": "A modern, monochrome personal portfolio with light/dark theming, scroll-based reveal animations, and a fully responsive layout — built with Tailwind CSS and vanilla JavaScript.",
+                "image": "/assets/img/projects/portfolio.svg",
+                "url": "https://wazirikunambi.me/",
+                "year": "2026",
+                "tags": [
+                    "HTML5",
+                    "Tailwind CSS",
+                    "JavaScript"
+                ],
+                "onHome": false,
+                "featured": false,
+                "status": "live",
+                "sourceUrl": "https://github.com/Wisdom-Kunambi/wazirikunambi.me"
+            }
+        ]
+    },
+    "about": {
+        "photo": "",
+        "heading": "Waziri\nKunambi",
+        "biography": [
+            "Waziri Kunambi is a Software Engineer and AI Engineer based in Dar es Salaam, Tanzania, and the Founder & CTO of KiooTech.",
+            "With more than four years of experience, Waziri builds full-stack web applications, polished front-end interfaces, and AI-powered products using JavaScript, React, Next.js, PHP, and Laravel. The work covers the whole path from idea to launch: shaping requirements, designing interfaces, integrating APIs, and tuning performance.",
+            "Alongside KiooTech, Waziri is Head of Product Development at LogAI, leading AI-powered EdTech products, and a Frontend Engineer at SmartNology. Earlier work includes the SmartDarasa learning platform, which uses 2D/3D, AI, AR and VR visualizations to bring science concepts to life for students.",
+            "Outside of code, Waziri follows football, reads, plays video games, watches films, and shoots photography."
+        ],
+        "problem": {
+            "headline": "Reflecting challenges.\nEngineering solutions.",
+            "intro": "Waziri Kunambi is a problem solver. The work starts by listening to the challenges people face in business, society, the environment, and beyond, then answering them with modern, professional technology.",
+            "steps": [
+                {
+                    "title": "Listen",
+                    "text": "Hear the problem from the people who live with it: what slows them down, what it costs them, and what a better day would look like."
+                },
+                {
+                    "title": "Reflect",
+                    "text": "Hold a mirror to the challenge. Find the real cause, agree on what success means, and choose the simplest technology that gets there."
+                },
+                {
+                    "title": "Engineer",
+                    "text": "Design, build, and launch a solution people enjoy using, then keep improving it as their needs grow."
+                }
+            ],
+            "areasTitle": "Where technology can help",
+            "areas": [
+                {
+                    "title": "Business",
+                    "challenge": "Slow manual work, scattered records, and customers who cannot find you online.",
+                    "solution": "Websites, business systems, and AI integrations that save time, organise information, and bring customers closer."
+                },
+                {
+                    "title": "Society",
+                    "challenge": "Students and communities held back by limited access to knowledge and services.",
+                    "solution": "Accessible digital platforms, like SmartDarasa, which uses 2D/3D, AI, AR and VR to bring science concepts to life for students."
+                },
+                {
+                    "title": "Environment",
+                    "challenge": "Environmental problems that are hard to see, measure, and act on in time.",
+                    "solution": "Data collection tools, clear dashboards, and AI that can turn raw information into timely decisions."
+                },
+                {
+                    "title": "And beyond",
+                    "challenge": "A challenge that does not fit any category, or that nobody has solved yet.",
+                    "solution": "A fresh look, a working prototype, and a solution shaped around the people who will use it."
+                }
+            ],
+            "ctaTitle": "Have a challenge? Let's talk about it.",
+            "ctaText": "Free consultation. Reply within 24 hours."
+        },
+        "expertise": [
+            {
+                "title": "Software engineering",
+                "text": "Full-stack web applications with Laravel, PHP, Java Spring Boot, Node.js, and MySQL, plus mobile apps with Flutter: scalable architecture, secure authentication, and REST API integration."
+            },
+            {
+                "title": "Front-end development",
+                "text": "Responsive, accessible interfaces in React, Next.js, TypeScript, and Tailwind CSS, with reusable components and a focus on Core Web Vitals."
+            },
+            {
+                "title": "AI & technology",
+                "text": "AI-powered features and products, from intelligent API integrations to EdTech tools that help students see how science works."
+            }
+        ],
+        "gallery": {
+            "heading": "In the community",
+            "caption": "Waziri Kunambi at the Cyber Premier League.",
+            "photos": [
+                {
+                    "image": "/assets/img/waziri/waziri-kunambi-ai-engineer-dar-es-salaam.jpg",
+                    "alt": "Waziri Kunambi standing in front of the Cyber Premier League backdrop"
+                },
+                {
+                    "image": "/assets/img/waziri/waziri-kunambi-tech-event.jpg",
+                    "alt": "Waziri Kunambi giving a thumbs up at the Cyber Premier League event"
+                },
+                {
+                    "image": "/assets/img/waziri/waziri-kunambi-cyber-premier-league.jpg",
+                    "alt": "Waziri Kunambi pointing at the Cyber Premier League event banner"
+                }
+            ]
+        }
+    },
+    "kiootech": {
+        "url": "https://kiootech.africa/",
+        "tagline": "Reflecting Challenges. Engineering Solutions.",
+        "description": "Waziri Kunambi is the Founder & CTO of KiooTech, a technology company that engineers websites, systems, brands, campaigns, and AI integrations that turn real challenges into results.",
+        "services": [
+            "Website Development",
+            "Systems Development",
+            "Branding",
+            "Marketing",
+            "AI Integration"
+        ],
+        "belief": "Every business challenge carries the seed of a digital solution.",
+        "ideas": [
+            {
+                "label": "The meaning",
+                "title": "Our name",
+                "text": "\"Kioo\" is Swahili for \"mirror.\" It captures our philosophy: we hold a mirror to the real-world problems businesses and communities face, examine them with clarity, and reflect back purpose-built technology that drives measurable change."
+            },
+            {
+                "label": "Since 1 March 2026",
+                "title": "Our foundation",
+                "text": "KiooTech is committed to delivering high-quality, innovative digital services to organisations across the region, bringing website development, systems development, branding, and marketing together under one roof."
+            },
+            {
+                "label": "Our philosophy",
+                "title": "Our belief",
+                "text": "We believe technology is not merely a tool but a transformative force. Every engagement starts from that conviction, shaping how we advise, design, and build for our clients."
+            },
+            {
+                "label": "Every stage",
+                "title": "Our partnership",
+                "text": "We partner with our clients at every stage of their digital journey, from initial concept and design through to deployment, growth, and continuous improvement."
+            }
+        ]
+    },
+    "resume": {
+        "intro": "Software Engineer with 4+ years of experience building full-stack web applications, pixel-perfect interfaces, and AI-powered products specializing in JavaScript, React, Next.js, PHP, and Laravel, with strong expertise in AI & API integration, UI/UX implementation, and performance optimization.",
+        "resumeFile": "",
+        "experience": [
+            {
+                "title": "Founder & CTO",
+                "company": "KiooTech",
+                "period": "Mar 2026 — Present",
+                "description": "Founded KiooTech, a technology company built on the principle that every business challenge carries a digital solution. As CTO, I oversee all technical direction: software engineering, systems architecture, product development, and quality assurance. Leading the team in delivering website development, systems development, and AI-powered products for clients across the region under the tagline \"Reflecting Challenges. Engineering Solutions.\""
+            },
+            {
+                "title": "Head of Product Development",
+                "company": "LogAI",
+                "period": "Jan 2026 — Present",
+                "description": "Lead the strategy, design, and engineering of LogAI's AI-powered EdTech product suite including the Learning Platform and VisuaLearn. Own the full product lifecycle from ideation and rapid prototyping through to deployment and continuous iteration. Drive the integration of machine learning and AI technologies into scalable, user-centered educational tools. Collaborate with the Learning & Innovation unit to align technical solutions with curriculum objectives, conduct usability testing, and translate user feedback into measurable product improvements. Provide technical leadership to engineering teams, define product roadmaps, and champion modern software architecture, performance optimization, and cross-platform compatibility across all LogAI products."
+            },
+            {
+                "title": "Frontend Engineer",
+                "company": "SmartNology LTD",
+                "period": "May 2024 — Present",
+                "description": "Build responsive, high-performance websites, web applications, and enterprise systems using React, Next.js, TypeScript, and modern CSS frameworks. Transform UI/UX designs into production-ready, accessible interfaces and develop reusable component libraries that maintain clean, scalable frontend architecture. Integrate frontend applications with REST APIs, GraphQL endpoints, and AI-powered services collaborating closely with backend engineers to deliver seamless full-stack solutions. Optimize for Core Web Vitals, SEO, accessibility, and cross-browser compatibility. Implement secure authentication flows, interactive dashboards, and data visualization features. Work within Agile/Scrum cycles, lead code reviews, and partner with designers, product managers, and engineering teams to ship high-quality digital products."
+            },
+            {
+                "title": "Freelance — Frontend Developer",
+                "company": "SmartLab LTD",
+                "period": "Feb 2024 — May 2024",
+                "description": "Had the exciting opportunity to design and implement a new platform for SmartDarasa as a front-end developer proud to have contributed to this innovative project shaping the future of education."
+            },
+            {
+                "title": "Senior Web Developer",
+                "company": "SmartDarasa LTD",
+                "period": "Dec 2022 — Dec 2023",
+                "description": "Led the design and architecture of complex web applications, ensuring scalability, performance, and maintainability. Evaluated and recommended appropriate technologies and frameworks, mentored junior developers, conducted code reviews, and promoted best coding practices. Collaborated with project managers, designers, and cross-functional teams including UX/UI designers, backend developers, and QA engineers to deliver integrated, cohesive solutions, and resolved complex technical issues with innovative approaches."
+            },
+            {
+                "title": "Information Technology Technician",
+                "company": "Simba Software",
+                "period": "Aug 2021 — Sep 2022",
+                "description": "Installed, configured, and maintained computer hardware components, including desktops, laptops, servers, and peripherals. Conducted routine maintenance to ensure reliability and optimal performance, installed and updated software applications, and troubleshot software-related issues in collaboration with users and vendors. Also resolved network connectivity issues."
+            },
+            {
+                "title": "Information Communication Technology Technician",
+                "company": "National Social Security Fund (NSSF)",
+                "period": "Jul 2017 — Dec 2019",
+                "description": "Provided technical support to end-users by troubleshooting and resolving hardware and software issues, including computer malfunctions, network issues, and software errors. Configured and maintained computer networks, including LANs and WANs, managed network security measures to protect against unauthorized access and data breaches, and monitored network performance and connectivity."
+            }
+        ],
+        "showEducation": false,
+        "education": [
+            {
+                "school": "University of Dodoma",
+                "program": "Bachelor of Software Engineering",
+                "period": "Aug 2019 — May 2022"
+            },
+            {
+                "school": "Tanzania Public Service College",
+                "program": "Diploma of ICT",
+                "period": "Aug 2016 — May 2019"
+            }
+        ]
+    },
+    "contact": {
+        "heading": "Contact\nWaziri Kunambi",
+        "text": "Have a web app to build, an AI integration to ship, or an idea to discuss? Reach me directly, or send a message here and I'll get back to you shortly."
+    },
+    "seo": {
+        "pages": {
+            "home": {
+                "title": "Waziri Kunambi | Software Engineer & AI Engineer in Tanzania",
+                "description": "Waziri Kunambi is a Software Engineer and AI Engineer in Dar es Salaam, Tanzania, building modern web applications and AI-powered products. Founder of KiooTech."
+            },
+            "about": {
+                "title": "About Waziri Kunambi | Software Engineer, KiooTech Founder",
+                "description": "Who is Waziri Kunambi? Biography, photos, skills and career of the Dar es Salaam software engineer, AI engineer, and Founder & CTO of KiooTech."
+            },
+            "projects": {
+                "title": "Projects by Waziri Kunambi | Software Portfolio",
+                "description": "Portfolio of Waziri Kunambi: web platforms and apps including SmartDarasa, Smart Africa Group, NineColors and Hill Group, built with React, Next.js and Laravel."
+            },
+            "resume": {
+                "title": "Waziri Kunambi Resume | Experience & Technical Skills",
+                "description": "Resume of Waziri Kunambi: software engineering experience at KiooTech, LogAI and SmartNology, plus technical skills and certifications."
+            },
+            "contact": {
+                "title": "Contact Waziri Kunambi | Software Engineer, Dar es Salaam",
+                "description": "Contact Waziri Kunambi by email, phone or message about web application development, front-end engineering and AI integration projects."
+            }
+        },
+        "person": {
+            "description": "Waziri Kunambi is a Software Engineer and AI Engineer based in Dar es Salaam, Tanzania, and the Founder & CTO of KiooTech.",
+            "jobTitles": [
+                "Software Engineer",
+                "AI Engineer",
+                "Front-End Engineer",
+                "Founder & CTO"
+            ],
+            "knowsAbout": [
+                "Software Engineering",
+                "Front-End Development",
+                "Artificial Intelligence Integration",
+                "JavaScript",
+                "React",
+                "Next.js",
+                "Laravel",
+                "PHP",
+                "Java",
+                "Spring Boot",
+                "Flutter",
+                "Mobile App Development",
+                "MySQL",
+                "API Integration",
+                "UI/UX Implementation"
+            ]
+        },
+        "shareImage": ""
+    }
+}

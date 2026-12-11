@@ -4,10 +4,8 @@ import {
     useMotionValue,
     useTransform,
 } from 'motion/react';
+import { useContent } from '@/cms/content';
 import React, { useLayoutEffect, useRef, useState } from 'react';
-
-const TECH_STRING =
-    'React • Next.js • TypeScript • JavaScript • Node.js • Express.js • Python • PostgreSQL • MongoDB • Tailwind CSS • GSAP • Three.js • Git • Docker • AWS • GraphQL • Redis • HTML5 • CSS3 • Laravel • PHP • Spring Boot • Flutter • MySQL • ';
 
 function useElementWidth<T extends HTMLElement>(ref: React.RefObject<T | null>): number {
     const [width, setWidth] = useState(0);
@@ -90,6 +88,7 @@ function VelocityText({
 }
 
 export function SkillsMarquee() {
+    const text = useContent().skills.marquee.map((item) => `${item} • `).join('');
     const sectionRef = useRef<HTMLElement>(null);
     const [isMobile, setIsMobile] = React.useState(false);
     const [marqueeActive, setMarqueeActive] = React.useState(true);
@@ -123,10 +122,10 @@ export function SkillsMarquee() {
 
             <div className="relative z-10 overflow-hidden space-y-4 sm:space-y-6 md:space-y-8">
                 <VelocityText baseVelocity={isMobile ? 60 : 80} isMobile={isMobile} paused={!marqueeActive}>
-                    {TECH_STRING}
+                    {text}
                 </VelocityText>
                 <VelocityText baseVelocity={isMobile ? -60 : -80} isMobile={isMobile} paused={!marqueeActive}>
-                    {TECH_STRING}
+                    {text}
                 </VelocityText>
             </div>
         </section>

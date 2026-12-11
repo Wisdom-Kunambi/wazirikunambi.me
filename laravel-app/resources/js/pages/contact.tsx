@@ -1,39 +1,34 @@
 import { Mail, MapPin, Phone } from 'lucide-react';
-import { FaGithub, FaInstagram, FaLinkedin, FaTwitter, FaWhatsapp } from 'react-icons/fa';
+import { FaWhatsapp } from 'react-icons/fa';
 import { ContactForm } from '@/components/site/contact-form';
 import { SiteFooter } from '@/components/site/site-footer';
 import { SplitHeading } from '@/components/site/split-heading';
-import { location, phone, socialLinks, whatsappUrl } from '@/data/site';
+import { lines, telHref, useContent, whatsappHref } from '@/cms/content';
+import { useSocialLinks } from '@/components/site/social-links';
 import SiteLayout from '@/layouts/site-layout';
 import { trackEvent } from '@/lib/analytics';
 
-const channels = [
-    { label: 'Email', value: socialLinks.email, href: `mailto:${socialLinks.email}`, Icon: Mail },
-    { label: 'Phone', value: phone.display, href: `tel:${phone.e164}`, Icon: Phone },
-    { label: 'WhatsApp', value: 'Send a message', href: whatsappUrl, Icon: FaWhatsapp },
-    { label: 'Location', value: location, href: null, Icon: MapPin },
-];
-
-const profiles = [
-    { label: 'LinkedIn', href: socialLinks.linkedin, Icon: FaLinkedin },
-    { label: 'GitHub', href: socialLinks.github, Icon: FaGithub },
-    { label: 'Instagram', href: socialLinks.instagram, Icon: FaInstagram },
-    { label: 'X / Twitter', href: socialLinks.twitter, Icon: FaTwitter },
-];
-
 export default function Contact() {
+    const { profile, contact } = useContent();
+    const profiles = useSocialLinks();
+    const channels = [
+        { label: 'Email', value: profile.email, href: `mailto:${profile.email}`, Icon: Mail },
+        { label: 'Phone', value: profile.phone, href: telHref(profile.phone), Icon: Phone },
+        { label: 'WhatsApp', value: profile.whatsapp && 'Send a message', href: whatsappHref(profile.whatsapp), Icon: FaWhatsapp },
+        { label: 'Location', value: profile.location, href: null, Icon: MapPin },
+    ].filter((channel) => channel.value);
+
     return (
         <SiteLayout title="Contact Waziri Kunambi">
             <section className="px-4 pt-28 pb-20 sm:px-6 sm:pt-32 md:px-10 lg:px-14 xl:px-20">
                 <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-foreground/55 sm:text-xs">Contact</span>
                 <SplitHeading
                     as="h1"
-                    lines={['Contact', 'Waziri Kunambi']}
+                    lines={lines(contact.heading)}
                     className="mt-4 font-display text-[clamp(2.2rem,7vw,5.5rem)] font-black uppercase leading-[0.92] tracking-tight"
                 />
                 <p className="mt-6 max-w-xl text-sm leading-relaxed text-foreground/65 sm:text-base">
-                    Have a web app to build, an AI integration to ship, or an idea to discuss? Reach me directly, or send a message here and I&apos;ll
-                    get back to you shortly.
+                    {contact.text}
                 </p>
 
                 <div className="mt-12 grid gap-12 lg:grid-cols-2 lg:gap-20">

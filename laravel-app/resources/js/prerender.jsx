@@ -1,6 +1,7 @@
 import { createInertiaApp } from '@inertiajs/react';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import content from '../content/defaults.json';
 import { renderToStaticMarkup } from 'react-dom/server';
 
 /**
@@ -19,7 +20,7 @@ for (const [component, url] of Object.entries(PAGES)) {
             component,
             url,
             version: null,
-            props: { errors: {}, auth: { user: null }, flash: { status: null }, recaptchaSiteKey: null, seo: null },
+            props: { errors: {}, auth: { user: null }, flash: { status: null }, recaptchaSiteKey: null, seo: null, content },
         },
         render: renderToStaticMarkup,
         resolve: (name) => modules[`./pages/${name}.tsx`].default,
@@ -27,7 +28,8 @@ for (const [component, url] of Object.entries(PAGES)) {
     });
 
     // Strip Inertia's wrapper; app.blade.php prints that element itself.
-    const inner = result.body.replace(/^<div[^>]*>/, '').replace(/<\/div>$/, '');
+    // React may put image preloads before it, so match it by id.
+    const inner = result.body.replace(/<div id="app"[^>]*>/, '').replace(/<\/div>$/, '');
     writeFileSync(resolve(outDir, `${component}.html`), inner);
     console.log(`prerendered ${component} (${(inner.length / 1024).toFixed(1)} kB)`);
 }

@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Support\Content;
 use App\Support\Seo;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Http\Request;
@@ -44,12 +45,14 @@ class HandleInertiaRequests extends Middleware
             'name' => config('app.name'),
             'quote' => ['message' => trim($message), 'author' => trim($author)],
             'auth' => [
-                'user' => $request->user(),
+                'user' => $request->user()?->only('name', 'email'),
             ],
             'flash' => [
                 'status' => $request->session()->get('status'),
             ],
             'seo' => Seo::page($request->route()?->getName()),
+            // Public pages only; admin screens load just what they edit.
+            'content' => array_key_exists($request->route()?->getName() ?? '', config('seo.pages')) ? Content::all() : null,
             'recaptchaSiteKey' => config('services.recaptcha.site_key'),
         ]);
     }

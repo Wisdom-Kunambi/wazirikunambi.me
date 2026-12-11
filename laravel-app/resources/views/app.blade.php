@@ -29,11 +29,15 @@
 
         <link rel="preload" as="font" type="font/woff2" href="{{ Vite::asset('resources/fonts/geist-mono-latin.woff2') }}" crossorigin>
 
-        @if (config('services.recaptcha.site_key'))
+        @php
+            // No tracking or spam checks in the admin, or in its live preview of a page.
+            $public = ! request()->is('admin*') && ! request()->has('cms-preview');
+        @endphp
+        @if ($public && config('services.recaptcha.site_key'))
             <script src="https://www.google.com/recaptcha/api.js?render={{ config('services.recaptcha.site_key') }}" async defer></script>
         @endif
 
-        @if (config('services.ga4.measurement_id'))
+        @if ($public && config('services.ga4.measurement_id'))
             <script async src="https://www.googletagmanager.com/gtag/js?id={{ config('services.ga4.measurement_id') }}"></script>
             <script>
                 window.dataLayer = window.dataLayer || [];

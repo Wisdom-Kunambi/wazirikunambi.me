@@ -3,7 +3,8 @@ import gsap from 'gsap';
 import { Moon, Star, Sun } from 'lucide-react';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { FaGithub } from 'react-icons/fa';
-import { navLinks, socialLinks, type NavLink as NavLinkType } from '@/data/site';
+import { useContent } from '@/cms/content';
+import { navLinks, type NavLink as NavLinkType } from '@/data/site';
 import { SITE_BASE } from '@/lib/utils';
 
 const siteHref = (path: string) => SITE_BASE.slice(0, -1) + path;
@@ -17,6 +18,7 @@ interface SiteNavProps {
 
 export function SiteNav({ onMenuOpen, menuOpen }: SiteNavProps) {
     const { url } = usePage();
+    const { profile } = useContent();
     const currentPath = url.split('#')[0].split('?')[0] || '/';
     const [activeSection, setActiveSection] = useState<string | null>(null);
     const [isScrolled, setIsScrolled] = useState(false);
@@ -161,7 +163,7 @@ export function SiteNav({ onMenuOpen, menuOpen }: SiteNavProps) {
             >
                 {/* Logo */}
                 <a href={siteHref('/')} aria-label="Home" className={`truncate font-semibold leading-[0.88] tracking-[-0.03em] text-[clamp(0.65rem,3.2vw,0.95rem)] sm:text-[clamp(0.72rem,1.35vw,0.95rem)] ${topTextClass}`}>
-                    Waziri Kunambi
+                    {profile.name}
                 </a>
 
                 {/* Desktop CTA — LET'S WORK */}
@@ -183,7 +185,7 @@ export function SiteNav({ onMenuOpen, menuOpen }: SiteNavProps) {
 
                     {/* GitHub stars */}
                     <a
-                        href={socialLinks.github}
+                        href={profile.github}
                         target="_blank"
                         rel="noopener noreferrer"
                         className={`inline-flex items-center gap-1 rounded-lg border px-2 py-1 transition-colors sm:gap-2 sm:px-2.5 ${topBtnClass}`}
