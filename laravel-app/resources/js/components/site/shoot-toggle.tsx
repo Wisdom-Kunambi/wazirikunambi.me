@@ -236,7 +236,8 @@ export function ShootToggle(): React.JSX.Element {
 
     React.useEffect(() => { if (!isOn) setHoverShootControls(false); }, [isOn]);
 
-    React.useEffect(() => { void import('./gun-viewer'); }, []);
+    // The 3D viewer and its model are over 10 MB, so fetch them only once the visitor shows interest.
+    React.useEffect(() => { if (hoverShootControls) void import('./gun-viewer'); }, [hoverShootControls]);
 
     React.useEffect(() => {
         const mq = window.matchMedia('(min-width: 1024px)');

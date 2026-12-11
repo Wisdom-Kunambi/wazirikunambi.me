@@ -7,10 +7,11 @@ import { SiteNav } from '@/components/site/site-nav';
 import { SocialRail } from '@/components/site/social-rail';
 import { LenisProvider, useLenis } from '@/hooks/use-lenis';
 import { useScrollDepthTracking } from '@/hooks/use-scroll-depth-tracking';
+import type { SharedData } from '@/types';
 
 interface SiteLayoutProps {
+    /** Fallback only: titles and descriptions come from config/seo.php. */
     title: string;
-    description?: string;
     children: ReactNode;
 }
 
@@ -65,13 +66,17 @@ function AnchorScroll() {
     return null;
 }
 
-export default function SiteLayout({ title, description, children }: SiteLayoutProps) {
+export default function SiteLayout({ title, children }: SiteLayoutProps) {
     const [menuOpen, setMenuOpen] = useState(false);
+    const { seo } = usePage<SharedData>().props;
     useScrollDepthTracking();
 
     return (
         <LenisProvider>
-            <Head title={title}>{description && <meta name="description" content={description} />}</Head>
+            <Head title={seo?.title ?? title}>
+                {seo && <meta head-key="description" name="description" content={seo.description} />}
+                {seo && <link head-key="canonical" rel="canonical" href={seo.canonical} />}
+            </Head>
 
             <AnchorScroll />
 

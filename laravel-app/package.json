@@ -2,7 +2,8 @@
     "private": true,
     "type": "module",
     "scripts": {
-        "build": "vite build",
+        "build": "vite build && npm run prerender",
+        "prerender": "vite build -c vite.prerender.config.js && node node_modules/.prerender/prerender.mjs",
         "build:gh-pages": "VITE_GH_PAGES=1 vite build",
         "build:ssr": "vite build && vite build --ssr",
         "dev": "vite",

@@ -20,13 +20,13 @@ function projectTagsLine(project: Project): string {
 
 export default function Projects() {
     return (
-        <SiteLayout title="Projects" description="Selected projects by Waziri Kunambi — Full-Stack Software Developer.">
+        <SiteLayout title="Projects by Waziri Kunambi">
             <div className="relative z-10 w-full overflow-x-hidden px-4 pt-28 pb-20 sm:px-6 sm:pt-32 md:px-10 lg:px-14 xl:px-20">
                 <Reveal className="mb-12 sm:mb-16">
                     <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-foreground/55 sm:text-xs">Portfolio</span>
                     <SplitHeading
                         as="h1"
-                        lines={['All Projects']}
+                        lines={['Projects by', 'Waziri Kunambi']}
                         className="mt-4 font-display text-[clamp(2.4rem,9vw,5.5rem)] font-black uppercase leading-[0.92] tracking-tight"
                     />
                     <p className="mt-4 max-w-xl text-sm leading-relaxed text-foreground/60 sm:text-base">
@@ -41,7 +41,9 @@ export default function Projects() {
                             <TiltCard className="card-hover corner-accents group relative aspect-16/10 overflow-hidden rounded-sm border border-border bg-muted/40">
                                 <img
                                     src={project.image}
-                                    alt={`${project.title} project cover`}
+                                    alt={`${project.title}, a project by Waziri Kunambi`}
+                                    loading={index < 3 ? 'eager' : 'lazy'}
+                                    decoding="async"
                                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                                 />
                                 <span className="corner-tl absolute" />

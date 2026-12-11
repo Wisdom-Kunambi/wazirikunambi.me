@@ -1,6 +1,6 @@
 import { Link } from '@inertiajs/react';
 import { ArrowUp, Mail } from 'lucide-react';
-import { FaGithub, FaLinkedin, FaTwitter } from 'react-icons/fa';
+import { FaGithub, FaInstagram, FaLinkedin, FaTwitter } from 'react-icons/fa';
 import { navLinks, socialLinks } from '@/data/site';
 
 export function SiteFooter() {
@@ -60,12 +60,12 @@ export function SiteFooter() {
 
                 {/* Watermark */}
                 <div className="border-y border-border py-8 sm:py-12">
-                    <h2
+                    <p
                         className="select-none text-center font-display text-[clamp(2.5rem,10vw,9rem)] leading-none font-black uppercase text-foreground/[0.12] dark:text-foreground/[0.18]"
                         aria-hidden="true"
                     >
                         Waziri Kunambi
-                    </h2>
+                    </p>
                 </div>
 
                 {/* Copyright + socials */}
@@ -86,6 +86,9 @@ export function SiteFooter() {
                         </a>
                         <a href={socialLinks.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className={iconLinkClass}>
                             <FaLinkedin className="text-base" />
+                        </a>
+                        <a href={socialLinks.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className={iconLinkClass}>
+                            <FaInstagram className="text-base" />
                         </a>
                         <a href={socialLinks.twitter} target="_blank" rel="noopener noreferrer" aria-label="X / Twitter" className={iconLinkClass}>
                             <FaTwitter className="text-base" />

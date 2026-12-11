@@ -204,7 +204,7 @@ export const projects: Project[] = [
             'A modern, monochrome personal portfolio with light/dark theming, scroll-based reveal animations, and a fully responsive layout — built with Tailwind CSS and vanilla JavaScript.',
         tags: ['HTML5', 'Tailwind CSS', 'JavaScript'],
         image: img('portfolio.svg'),
-        url: 'https://wisdom-kunambi.github.io/wazirikunambi.me/',
+        url: 'https://wazirikunambi.me/',
         year: '2026',
         secondaryUrl: { label: 'View source', href: 'https://github.com/Wisdom-Kunambi/wazirikunambi.me' },
     },

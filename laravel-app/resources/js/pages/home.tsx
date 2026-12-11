@@ -6,7 +6,9 @@ import { FaGithub, FaLinkedin, FaTwitter } from 'react-icons/fa';
 import { Achievements } from '@/components/site/achievements';
 import { ContactForm } from '@/components/site/contact-form';
 import { Highlights } from '@/components/site/highlights';
+import { KiooTechSection } from '@/components/site/kiootech-section';
 import { Marquee } from '@/components/site/marquee';
+import { FramedPhoto, Photo } from '@/components/site/photo';
 import { Reveal } from '@/components/site/reveal';
 import { SiteFooter } from '@/components/site/site-footer';
 import { SkillsMarquee } from '@/components/site/skills-marquee';
@@ -41,7 +43,7 @@ export default function Home() {
     };
 
     return (
-        <SiteLayout title="Home" description="Waziri Kunambi — Software Engineer specializing in full-stack web development, React, Next.js, Laravel, and AI integrations. Based in Dar es Salaam, Tanzania.">
+        <SiteLayout title="Waziri Kunambi">
 
             {/* ── Hero ─────────────────────────────────────────────────────── */}
             <LazyMotion features={domAnimation} strict>
@@ -53,6 +55,10 @@ export default function Home() {
             >
                 <HeroBackdrop />
                 <div className="relative z-10 mx-auto h-full min-h-0 w-full max-w-[1920px] px-4 sm:px-6 md:px-10 lg:px-14 xl:px-20">
+
+                    <h1 className="pt-4 font-mono text-[10px] font-normal uppercase leading-relaxed tracking-[0.24em] text-foreground/70 sm:text-xs">
+                        Waziri Kunambi — Software Engineer &amp; AI Engineer
+                    </h1>
 
                     {/* ── Mobile layout (< md) ── */}
                     <HeroMotionRoot className="md:hidden flex h-full flex-col justify-center gap-4 py-4 sm:py-6">
@@ -70,7 +76,7 @@ export default function Home() {
                         />
 
                         <HeroEnterBlock drift="center">
-                            <h1
+                            <div
                                 data-shoot-target="1"
                                 data-shoot-granularity="char"
                                 className="font-black uppercase leading-[0.9] tracking-[-0.05em] text-[clamp(2.6rem,11vw,4.6rem)]"
@@ -78,7 +84,7 @@ export default function Home() {
                                 Software
                                 <br />
                                 Engineer
-                            </h1>
+                            </div>
                         </HeroEnterBlock>
 
                         <HeroEnterBlock drift="left">
@@ -90,11 +96,7 @@ export default function Home() {
                                 Dar &amp; Code
                             </div>
                             <HeroInteractivePortrait frameClassName="w-full aspect-video">
-                                <img
-                                    src={`${SITE_BASE}assets/img/waziriImage.png`}
-                                    alt="Portrait of Waziri Kunambi"
-                                    className="h-full w-full object-cover grayscale transition-[filter,transform] duration-500 group-hover:grayscale-0"
-                                />
+                                <Photo name="portrait" priority sizes="(min-width: 768px) 720px, 92vw" className="h-full w-full object-cover grayscale transition-[filter,transform] duration-500 group-hover:grayscale-0" />
                             </HeroInteractivePortrait>
                         </HeroEnterBlock>
 
@@ -173,7 +175,7 @@ export default function Home() {
                             </HeroEnterBlock>
 
                             <HeroEnterBlock className="col-span-12 md:col-span-7 md:order-1 md:text-left" drift="left">
-                                <h1
+                                <div
                                     data-shoot-target="1"
                                     data-shoot-granularity="char"
                                     className="font-black uppercase leading-[0.88] tracking-[-0.04em] text-[clamp(2.8rem,6.6vw,6.6rem)]"
@@ -181,7 +183,7 @@ export default function Home() {
                                     Software
                                     <br />
                                     Engineer
-                                </h1>
+                                </div>
                                 <div className="mt-4">
                                     <HeroTechChips />
                                 </div>
@@ -225,11 +227,7 @@ export default function Home() {
                                 <div className="md:flex md:justify-start">
                                     <div className="w-full max-w-[720px]">
                                         <HeroInteractivePortrait frameClassName="w-full aspect-[16/6]">
-                                            <img
-                                                src={`${SITE_BASE}assets/img/waziriImage.png`}
-                                                alt="Portrait of Waziri Kunambi"
-                                                className="h-full w-full object-cover grayscale transition-[filter,transform] duration-500 group-hover:grayscale-0"
-                                            />
+                                            <Photo name="portrait" priority sizes="(min-width: 768px) 720px, 92vw" className="h-full w-full object-cover grayscale transition-[filter,transform] duration-500 group-hover:grayscale-0" />
                                         </HeroInteractivePortrait>
 
                                         <div className="mt-6 grid grid-cols-12 items-start gap-4">
@@ -271,12 +269,19 @@ export default function Home() {
                         </div>
                         <SplitHeading
                             as="h2"
-                            lines={['About']}
+                            lines={['About', 'Waziri Kunambi']}
                             className="font-display text-[clamp(2rem,5vw,4rem)] font-black uppercase leading-[0.95] tracking-tight"
                         />
+                        <FramedPhoto name="profile" sizes="(min-width: 640px) 384px, 92vw" frameClassName="aspect-square max-w-sm" />
                         <p className="max-w-lg text-sm leading-relaxed text-foreground/70 sm:text-base md:text-lg">{aboutParagraphs[0]}</p>
                         <p className="max-w-lg text-sm leading-relaxed text-foreground/55 sm:text-base">{aboutParagraphs[1]}</p>
                         <p className="max-w-lg text-sm leading-relaxed text-foreground/55 sm:text-base">{aboutParagraphs[2]}</p>
+                        <a
+                            href={`${SITE_BASE}about`}
+                            className="btn-shine inline-flex items-center gap-2 rounded-full border border-border px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.24em] text-foreground/70 hover:border-foreground/40 hover:bg-muted hover:text-foreground"
+                        >
+                            More about Waziri
+                        </a>
                     </Reveal>
 
                     <Reveal delay={0.1} className="w-full space-y-8 lg:w-7/12">
@@ -310,6 +315,9 @@ export default function Home() {
 
             {/* ── Featured Projects ────────────────────────────────────────── */}
             <ProjectsScrollSection />
+
+            {/* ── KiooTech ─────────────────────────────────────────────────── */}
+            <KiooTechSection />
 
             {/* ── Skills velocity marquee ──────────────────────────────────── */}
             <SkillsMarquee />

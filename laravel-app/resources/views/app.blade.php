@@ -4,7 +4,17 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
-        <title inertia>{{ config('app.name', 'Laravel') }}</title>
+        @include('partials.seo')
+
+        {{-- Apply the saved theme before first paint to avoid a flash. Mirrors use-appearance.tsx. --}}
+        <script>
+            (function () {
+                var a = null;
+                try { a = localStorage.getItem('appearance'); } catch (e) {}
+                var dark = a === 'dark' || (a !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+                document.documentElement.classList.toggle('dark', dark);
+            })();
+        </script>
 
         <link rel="icon" href="/favicon.ico" sizes="any">
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -34,9 +44,14 @@
         @routes
         @viteReactRefresh
         @vite(['resources/js/app.tsx', "resources/js/pages/{$page['component']}.tsx"])
-        @inertiaHead
+        <noscript>
+            <style>
+                #app .reveal, #app .stagger-item, #app .split-word-inner, #app [style*='opacity:0'] { opacity: 1 !important; transform: none !important; }
+            </style>
+        </noscript>
     </head>
     <body class="font-sans antialiased">
-        @inertia
+        {{-- Same root element @inertia outputs, filled with build-time HTML for crawlers. --}}
+        <div id="app" data-page="{{ json_encode($page) }}">{!! \App\Support\Seo::prerendered($page['component']) !!}</div>
     </body>
 </html>

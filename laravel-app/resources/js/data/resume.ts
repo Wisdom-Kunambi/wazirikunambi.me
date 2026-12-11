@@ -150,7 +150,7 @@ export const resumeIntro =
 export const resumeContact = {
     email: 'kunambiwaziri1@gmail.com',
     phone: '+255 714 085 736',
-    location: 'Tabata 12103 — Ilala, Dar es Salaam, Tanzania',
-    website: { label: 'wisdom-kunambi.github.io/wazirikunambi.me', href: 'https://wisdom-kunambi.github.io/wazirikunambi.me/' },
+    location: 'Dar es Salaam, Tanzania',
+    website: { label: 'wazirikunambi.me', href: 'https://wazirikunambi.me/' },
     downloadUrl: 'https://docs.google.com/document/d/1xVPAN_dGPUuQ_36aWN6mY0OAvEC0HQ0KlTp4DUk-fI0/edit',
 };

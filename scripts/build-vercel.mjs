@@ -44,6 +44,8 @@ const pages = [
     { url: `http://localhost:${PORT}`,          dest: 'index.html' },
     { url: `http://localhost:${PORT}/projects`, dest: 'projects/index.html' },
     { url: `http://localhost:${PORT}/resume`,   dest: 'resume/index.html' },
+    { url: `http://localhost:${PORT}/about`,    dest: 'about/index.html' },
+    { url: `http://localhost:${PORT}/contact`,  dest: 'contact/index.html' },
 ];
 for (const { url, dest } of pages) {
     console.log(`Fetching ${url}…`);
