@@ -47,14 +47,14 @@ export default function Resume() {
     }, []);
 
     return (
-        <SiteLayout title="Resume" description="Resume of Waziri Kunambi — Software Engineer specializing in full-stack web development, React, Next.js, Laravel, and AI integrations.">
+        <SiteLayout title="Waziri Kunambi Resume">
             <div className="relative z-10 w-full overflow-x-hidden px-4 pt-28 pb-20 sm:px-6 sm:pt-32 md:px-10 lg:px-14 xl:px-20">
                 <Reveal className="mb-8 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
                     <div>
                         <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-foreground/55 sm:text-xs">Resume</span>
                         <SplitHeading
                             as="h1"
-                            lines={['Resume']}
+                            lines={['Waziri Kunambi']}
                             className="mt-4 font-display text-[clamp(2.4rem,9vw,5.5rem)] font-black uppercase leading-[0.92] tracking-tight"
                         />
                         <p className="mt-4 max-w-xl text-sm leading-relaxed text-foreground/60 sm:text-base">{resumeIntro}</p>
@@ -102,7 +102,7 @@ export default function Resume() {
                 </Reveal>
 
                 {/* Experience */}
-                <section className="mb-16 sm:mb-24">
+                <section id="experience" className="scroll-mt-28 mb-16 sm:mb-24">
                     <Reveal className="mb-8 flex items-center gap-3 sm:mb-12">
                         <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-foreground/55 sm:text-xs">01</span>
                         <SplitHeading
@@ -175,7 +175,7 @@ export default function Resume() {
                 </section> */}
 
                 {/* Skills */}
-                <section className="mb-16 sm:mb-24">
+                <section id="skills" className="scroll-mt-28 mb-16 sm:mb-24">
                     <Reveal className="mb-8 flex items-center gap-3 sm:mb-12">
                         <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-foreground/55 sm:text-xs">03</span>
                         <SplitHeading

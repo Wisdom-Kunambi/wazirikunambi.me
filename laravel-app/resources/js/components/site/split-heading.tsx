@@ -70,7 +70,12 @@ export function SplitHeading({ as: Tag = 'h2', lines, className }: SplitHeadingP
         <Tag ref={ref} className={className}>
             {lines.map((line, lineIndex) => (
                 <Fragment key={lineIndex}>
-                    {lineIndex > 0 && <br />}
+                    {lineIndex > 0 && (
+                        <>
+                            {' '}
+                            <br />
+                        </>
+                    )}
                     {line
                         .trim()
                         .split(/\s+/)
