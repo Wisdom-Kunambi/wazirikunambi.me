@@ -92,7 +92,7 @@ export default function SiteLayout({ title, children }: SiteLayoutProps) {
 
             <ShootToggle />
 
-            <main className="relative z-10 w-full overflow-x-hidden">{children}</main>
+            <main className="relative z-10 w-full overflow-x-hidden supports-[overflow:clip]:overflow-x-clip">{children}</main>
         </LenisProvider>
     );
 }

@@ -288,11 +288,15 @@ export default function Home() {
                         </a>
                     </Reveal>
 
-                    <Reveal delay={0.1} className="w-full space-y-8 lg:w-7/12">
+                    {/* Pinned while the taller left column scrolls; skipped on short screens where it would be cut off. */}
+                    <Reveal
+                        delay={0.1}
+                        className="pin-column flex w-full flex-col gap-8 lg:w-7/12 lg:gap-0 lg:divide-y lg:divide-border lg:self-start lg:border-y lg:border-border"
+                    >
                         {techGroups.map((group) => (
-                            <div key={group.title} className="grid grid-cols-1 items-start gap-4 min-[480px]:grid-cols-12 sm:items-center sm:gap-6">
+                            <div key={group.title} className="grid grid-cols-1 items-start gap-4 min-[480px]:grid-cols-12 sm:items-center sm:gap-6 lg:flex-1 lg:py-5">
                                 <div className="min-[480px]:col-span-4">
-                                    <div className="text-xl font-black uppercase leading-[1.05] tracking-tight text-foreground/45 sm:text-2xl md:text-3xl lg:text-4xl">
+                                    <div className="text-xl font-black uppercase leading-[1.05] tracking-tight text-foreground/45 sm:text-2xl md:text-3xl lg:text-2xl xl:text-3xl 2xl:text-4xl">
                                         {group.title}
                                     </div>
                                 </div>

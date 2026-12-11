@@ -242,6 +242,15 @@ html.lenis.lenis-stopped {
     transform: translateY(0);
 }
 
+/* Column that stays in view while its taller neighbour scrolls, where the screen is tall enough to show all of it */
+@media (min-width: 1280px) and (min-height: 580px), (min-width: 1024px) and (min-height: 660px) {
+    .pin-column {
+        position: sticky;
+        top: 6rem;
+        min-height: min(calc(100svh - 12rem), 46rem);
+    }
+}
+
 /* Marquee */
 .marquee-track {
     display: flex;
